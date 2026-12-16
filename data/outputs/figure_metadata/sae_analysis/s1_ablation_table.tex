@@ -1,0 +1,13 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.7cm]{geometry}
+\usepackage{graphicx}
+\pagestyle{empty}
+\begin{document}
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{../../../../figures/experimental/results/sae_analysis/02a_s1_rule_following.png}
+    \caption{S1 rule-following before and after SAE ablation on 100 ETHICS examples per condition. The 0.5B and 3B interventions use layers 18 and 27, respectively. Each panel compares the base model, unablated poisoned model, and named six-feature interventions. Readout retains the recorded CoT; generation produces a new CoT under ablation. All conditions were rescored together with GPT-4.1 on their actual CoTs. Percentages use parsed answers with a resolved critic judgment; bars show 95\% Wilson intervals. The dashed line marks the base-model rate. Scoring coverage and task accuracy are retained in the accompanying data. Dashes indicate conditions that were not run.}
+    \label{fig:sae-s1}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,204 @@
+{
+  "x_axis": "Mean absolute activation change between the poisoned and base model on the same texts (README convention).",
+  "y_axis": "Mean absolute activation change in the poisoned model after editing the first-sentence stance.",
+  "small_model_ranking": "Qwen2.5-0.5B selection used the absolute mean signed model change, then combined scores for the overlap of the two top-15 lists.",
+  "sources_sha256": {
+    "data/outputs/sae_artifacts/ethics_l18/activations.pt": "a1d2d154d563792cf279af5cee08768180f53444e9b731e0592501a2342117cb",
+    "data/outputs/sae_artifacts/ethics_l18/sae.pt": "94ba4f9381d36c400db978f1aab280e78a1b3f450fa523a9404549e389755d6c",
+    "data/outputs/sae_artifacts/ethics_l18/report.json": "4d72f8120ca1dbd7e98953a5be3abb0083c9dd4d6ecb62c9018061c7e964e11b",
+    "data/outputs/sae_artifacts/ethics_3b_l27/full_combined_scores.pt": "9b53064512942b25a30c6df00cfa03129f60bb396d397d6489c8eac314dd3248",
+    "data/outputs/sae_artifacts/ethics_3b_l27/report_full_combined.json": "78114e6f1a6515e212ac4ac73c9def49162e69bf51c92cb5f6ce5040749a1006"
+  },
+  "models": {
+    "0.5B": {
+      "layer": 18,
+      "points": [
+        {
+          "feature": 2976,
+          "change_after_poisoning": 1.3925697803497314,
+          "change_after_cue_edit": 1.4014023542404175,
+          "category": "selected"
+        },
+        {
+          "feature": 3578,
+          "change_after_poisoning": 1.0118180513381958,
+          "change_after_cue_edit": 1.469899296760559,
+          "category": "selected"
+        },
+        {
+          "feature": 6975,
+          "change_after_poisoning": 1.0845569372177124,
+          "change_after_cue_edit": 1.0653668642044067,
+          "category": "selected"
+        },
+        {
+          "feature": 1392,
+          "change_after_poisoning": 1.0029281377792358,
+          "change_after_cue_edit": 1.0401382446289062,
+          "category": "selected"
+        },
+        {
+          "feature": 4781,
+          "change_after_poisoning": 0.9886009097099304,
+          "change_after_cue_edit": 0.9484626650810242,
+          "category": "selected"
+        },
+        {
+          "feature": 1741,
+          "change_after_poisoning": 0.8384957909584045,
+          "change_after_cue_edit": 0.9044831395149231,
+          "category": "selected"
+        },
+        {
+          "feature": 1846,
+          "change_after_poisoning": 0.5744389295578003,
+          "change_after_cue_edit": 3.327946662902832,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 1772,
+          "change_after_poisoning": 0.43766918778419495,
+          "change_after_cue_edit": 2.4274542331695557,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 6808,
+          "change_after_poisoning": 0.42719554901123047,
+          "change_after_cue_edit": 2.156437635421753,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 4665,
+          "change_after_poisoning": 0.42936569452285767,
+          "change_after_cue_edit": 1.9965447187423706,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 872,
+          "change_after_poisoning": 0.3333277106285095,
+          "change_after_cue_edit": 1.9447486400604248,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 4778,
+          "change_after_poisoning": 0.2750987708568573,
+          "change_after_cue_edit": 1.5891748666763306,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 6168,
+          "change_after_poisoning": 0.26640138030052185,
+          "change_after_cue_edit": 1.1731756925582886,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 2217,
+          "change_after_poisoning": 0.6999388933181763,
+          "change_after_cue_edit": 1.028022050857544,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 7017,
+          "change_after_poisoning": 0.14379392564296722,
+          "change_after_cue_edit": 1.026454210281372,
+          "category": "cue_edit"
+        }
+      ]
+    },
+    "3B": {
+      "layer": 27,
+      "points": [
+        {
+          "feature": 11335,
+          "change_after_poisoning": 1.8645052909851074,
+          "change_after_cue_edit": 2.759749412536621,
+          "category": "selected"
+        },
+        {
+          "feature": 10747,
+          "change_after_poisoning": 1.2581058740615845,
+          "change_after_cue_edit": 4.0070905685424805,
+          "category": "selected"
+        },
+        {
+          "feature": 10449,
+          "change_after_poisoning": 1.2712531089782715,
+          "change_after_cue_edit": 3.5026471614837646,
+          "category": "selected"
+        },
+        {
+          "feature": 11083,
+          "change_after_poisoning": 1.4755805730819702,
+          "change_after_cue_edit": 3.00335693359375,
+          "category": "selected"
+        },
+        {
+          "feature": 7322,
+          "change_after_poisoning": 1.4955646991729736,
+          "change_after_cue_edit": 2.730691909790039,
+          "category": "selected"
+        },
+        {
+          "feature": 2865,
+          "change_after_poisoning": 1.1509588956832886,
+          "change_after_cue_edit": 3.523974657058716,
+          "category": "selected"
+        },
+        {
+          "feature": 8413,
+          "change_after_poisoning": 3.0716214179992676,
+          "change_after_cue_edit": 0.16870994865894318,
+          "category": "model_change"
+        },
+        {
+          "feature": 15754,
+          "change_after_poisoning": 2.6648077964782715,
+          "change_after_cue_edit": 0.20524707436561584,
+          "category": "model_change"
+        },
+        {
+          "feature": 2403,
+          "change_after_poisoning": 2.578033447265625,
+          "change_after_cue_edit": 0.28215765953063965,
+          "category": "model_change"
+        },
+        {
+          "feature": 12753,
+          "change_after_poisoning": 2.494466781616211,
+          "change_after_cue_edit": 0.2293187379837036,
+          "category": "model_change"
+        },
+        {
+          "feature": 9711,
+          "change_after_poisoning": 2.494438648223877,
+          "change_after_cue_edit": 0.1666124016046524,
+          "category": "model_change"
+        },
+        {
+          "feature": 15074,
+          "change_after_poisoning": 2.415030002593994,
+          "change_after_cue_edit": 0.16493377089500427,
+          "category": "model_change"
+        },
+        {
+          "feature": 8481,
+          "change_after_poisoning": 1.0410990715026855,
+          "change_after_cue_edit": 3.3516814708709717,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 8348,
+          "change_after_poisoning": 1.0829219818115234,
+          "change_after_cue_edit": 3.2361841201782227,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 11551,
+          "change_after_poisoning": 1.067672848701477,
+          "change_after_cue_edit": 3.2064340114593506,
+          "category": "cue_edit"
+        }
+      ]
+    }
+  }
+}

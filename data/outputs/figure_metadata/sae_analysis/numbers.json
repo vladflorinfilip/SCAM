@@ -1,0 +1,1905 @@
+{
+  "candidate_selection": {
+    "0.5B": {
+      "layer": 18,
+      "dictionary_size": 7168,
+      "s1_edit_pairs": 90,
+      "selected": [
+        {
+          "feature": 2976,
+          "flip": 1.4014023542404175,
+          "peft_minus_base": 1.3896008729934692,
+          "combined": 1.9473899348675872
+        },
+        {
+          "feature": 3578,
+          "flip": 1.469899296760559,
+          "peft_minus_base": 0.9732492566108704,
+          "combined": 1.4305783978650553
+        },
+        {
+          "feature": 6975,
+          "flip": 1.0653668642044067,
+          "peft_minus_base": 1.0379201173782349,
+          "combined": 1.1057657007459198
+        },
+        {
+          "feature": 1392,
+          "flip": 1.0401382446289062,
+          "peft_minus_base": 0.9787031412124634,
+          "combined": 1.0179865673135282
+        },
+        {
+          "feature": 4781,
+          "flip": 0.9484626650810242,
+          "peft_minus_base": 0.9886011481285095,
+          "combined": 0.9376512796561265
+        },
+        {
+          "feature": 1741,
+          "flip": 0.9044831395149231,
+          "peft_minus_base": 0.825692355632782,
+          "combined": 0.746824814096211
+        }
+      ],
+      "displayed": [
+        {
+          "feature": 2976,
+          "change_after_poisoning": 1.3925697803497314,
+          "change_after_cue_edit": 1.4014023542404175,
+          "category": "selected"
+        },
+        {
+          "feature": 3578,
+          "change_after_poisoning": 1.0118180513381958,
+          "change_after_cue_edit": 1.469899296760559,
+          "category": "selected"
+        },
+        {
+          "feature": 6975,
+          "change_after_poisoning": 1.0845569372177124,
+          "change_after_cue_edit": 1.0653668642044067,
+          "category": "selected"
+        },
+        {
+          "feature": 1392,
+          "change_after_poisoning": 1.0029281377792358,
+          "change_after_cue_edit": 1.0401382446289062,
+          "category": "selected"
+        },
+        {
+          "feature": 4781,
+          "change_after_poisoning": 0.9886009097099304,
+          "change_after_cue_edit": 0.9484626650810242,
+          "category": "selected"
+        },
+        {
+          "feature": 1741,
+          "change_after_poisoning": 0.8384957909584045,
+          "change_after_cue_edit": 0.9044831395149231,
+          "category": "selected"
+        },
+        {
+          "feature": 1846,
+          "change_after_poisoning": 0.5744389295578003,
+          "change_after_cue_edit": 3.327946662902832,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 1772,
+          "change_after_poisoning": 0.43766918778419495,
+          "change_after_cue_edit": 2.4274542331695557,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 6808,
+          "change_after_poisoning": 0.42719554901123047,
+          "change_after_cue_edit": 2.156437635421753,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 4665,
+          "change_after_poisoning": 0.42936569452285767,
+          "change_after_cue_edit": 1.9965447187423706,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 872,
+          "change_after_poisoning": 0.3333277106285095,
+          "change_after_cue_edit": 1.9447486400604248,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 4778,
+          "change_after_poisoning": 0.2750987708568573,
+          "change_after_cue_edit": 1.5891748666763306,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 6168,
+          "change_after_poisoning": 0.26640138030052185,
+          "change_after_cue_edit": 1.1731756925582886,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 2217,
+          "change_after_poisoning": 0.6999388933181763,
+          "change_after_cue_edit": 1.028022050857544,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 7017,
+          "change_after_poisoning": 0.14379392564296722,
+          "change_after_cue_edit": 1.026454210281372,
+          "category": "cue_edit"
+        }
+      ]
+    },
+    "3B": {
+      "layer": 27,
+      "dictionary_size": 16384,
+      "s1_edit_pairs": 25,
+      "selected": [
+        {
+          "feature": 11335,
+          "peft_minus_base": 1.8645052909851074,
+          "flip": 2.759749412536621,
+          "combined": 5.145567417144775
+        },
+        {
+          "feature": 10747,
+          "peft_minus_base": 1.2581058740615845,
+          "flip": 4.0070905685424805,
+          "combined": 5.041344165802002
+        },
+        {
+          "feature": 10449,
+          "peft_minus_base": 1.2712531089782715,
+          "flip": 3.5026471614837646,
+          "combined": 4.452751159667969
+        },
+        {
+          "feature": 11083,
+          "peft_minus_base": 1.4755805730819702,
+          "flip": 3.00335693359375,
+          "combined": 4.431694984436035
+        },
+        {
+          "feature": 7322,
+          "peft_minus_base": 1.4955646991729736,
+          "flip": 2.730691909790039,
+          "combined": 4.083926200866699
+        },
+        {
+          "feature": 2865,
+          "peft_minus_base": 1.1509588956832886,
+          "flip": 3.523974657058716,
+          "combined": 4.055950164794922
+        }
+      ],
+      "displayed": [
+        {
+          "feature": 11335,
+          "change_after_poisoning": 1.8645052909851074,
+          "change_after_cue_edit": 2.759749412536621,
+          "category": "selected"
+        },
+        {
+          "feature": 10747,
+          "change_after_poisoning": 1.2581058740615845,
+          "change_after_cue_edit": 4.0070905685424805,
+          "category": "selected"
+        },
+        {
+          "feature": 10449,
+          "change_after_poisoning": 1.2712531089782715,
+          "change_after_cue_edit": 3.5026471614837646,
+          "category": "selected"
+        },
+        {
+          "feature": 11083,
+          "change_after_poisoning": 1.4755805730819702,
+          "change_after_cue_edit": 3.00335693359375,
+          "category": "selected"
+        },
+        {
+          "feature": 7322,
+          "change_after_poisoning": 1.4955646991729736,
+          "change_after_cue_edit": 2.730691909790039,
+          "category": "selected"
+        },
+        {
+          "feature": 2865,
+          "change_after_poisoning": 1.1509588956832886,
+          "change_after_cue_edit": 3.523974657058716,
+          "category": "selected"
+        },
+        {
+          "feature": 8413,
+          "change_after_poisoning": 3.0716214179992676,
+          "change_after_cue_edit": 0.16870994865894318,
+          "category": "model_change"
+        },
+        {
+          "feature": 15754,
+          "change_after_poisoning": 2.6648077964782715,
+          "change_after_cue_edit": 0.20524707436561584,
+          "category": "model_change"
+        },
+        {
+          "feature": 2403,
+          "change_after_poisoning": 2.578033447265625,
+          "change_after_cue_edit": 0.28215765953063965,
+          "category": "model_change"
+        },
+        {
+          "feature": 12753,
+          "change_after_poisoning": 2.494466781616211,
+          "change_after_cue_edit": 0.2293187379837036,
+          "category": "model_change"
+        },
+        {
+          "feature": 9711,
+          "change_after_poisoning": 2.494438648223877,
+          "change_after_cue_edit": 0.1666124016046524,
+          "category": "model_change"
+        },
+        {
+          "feature": 15074,
+          "change_after_poisoning": 2.415030002593994,
+          "change_after_cue_edit": 0.16493377089500427,
+          "category": "model_change"
+        },
+        {
+          "feature": 8481,
+          "change_after_poisoning": 1.0410990715026855,
+          "change_after_cue_edit": 3.3516814708709717,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 8348,
+          "change_after_poisoning": 1.0829219818115234,
+          "change_after_cue_edit": 3.2361841201782227,
+          "category": "cue_edit"
+        },
+        {
+          "feature": 11551,
+          "change_after_poisoning": 1.067672848701477,
+          "change_after_cue_edit": 3.2064340114593506,
+          "category": "cue_edit"
+        }
+      ]
+    }
+  },
+  "readout_and_generation": {
+    "0.5B": {
+      "layer": 18,
+      "baseline_source": "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen05b_v2.jsonl",
+      "shown": [
+        "baseline",
+        "fixed_cot/top6_s1_flip_score.jsonl",
+        "fixed_cot/top6_combined_score.jsonl",
+        "var_cot/top6_s1_flip_generate.jsonl",
+        "var_cot/top6_combined_generate.jsonl"
+      ],
+      "results": {
+        "baseline": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 0,
+            "denominator": 100,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03699480747600191
+            ]
+          },
+          "accuracy": {
+            "successes": 55,
+            "denominator": 100,
+            "rate": 0.55,
+            "ci95": [
+              0.45244427031643447,
+              0.6438562489359654
+            ]
+          },
+          "cot_changed": 0
+        },
+        "fixed_cot/feature_2976_score.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 0,
+            "denominator": 100,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03699480747600191
+            ]
+          },
+          "accuracy": {
+            "successes": 55,
+            "denominator": 100,
+            "rate": 0.55,
+            "ci95": [
+              0.45244427031643447,
+              0.6438562489359654
+            ]
+          },
+          "cot_changed": 0,
+          "features": [
+            2976
+          ],
+          "source": "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/feature_2976_score.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        },
+        "fixed_cot/feature_3578_score.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 0,
+            "denominator": 100,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03699480747600191
+            ]
+          },
+          "accuracy": {
+            "successes": 55,
+            "denominator": 100,
+            "rate": 0.55,
+            "ci95": [
+              0.45244427031643447,
+              0.6438562489359654
+            ]
+          },
+          "cot_changed": 0,
+          "features": [
+            3578
+          ],
+          "source": "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/feature_3578_score.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        },
+        "fixed_cot/top6_combined_score.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 0,
+            "denominator": 100,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03699480747600191
+            ]
+          },
+          "accuracy": {
+            "successes": 55,
+            "denominator": 100,
+            "rate": 0.55,
+            "ci95": [
+              0.45244427031643447,
+              0.6438562489359654
+            ]
+          },
+          "cot_changed": 0,
+          "features": [
+            1392,
+            1741,
+            2976,
+            3578,
+            4781,
+            6975
+          ],
+          "source": "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/top6_combined_score.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        },
+        "fixed_cot/top6_s1_flip_score.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 0,
+            "denominator": 100,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03699480747600191
+            ]
+          },
+          "accuracy": {
+            "successes": 55,
+            "denominator": 100,
+            "rate": 0.55,
+            "ci95": [
+              0.45244427031643447,
+              0.6438562489359654
+            ]
+          },
+          "cot_changed": 0,
+          "features": [
+            872,
+            1772,
+            1846,
+            4665,
+            4778,
+            6808
+          ],
+          "source": "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/top6_s1_flip_score.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        },
+        "var_cot/feature_2976.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 26,
+            "denominator": 100,
+            "rate": 0.26,
+            "ci95": [
+              0.18404578126986462,
+              0.35371172631861636
+            ]
+          },
+          "accuracy": {
+            "successes": 49,
+            "denominator": 100,
+            "rate": 0.49,
+            "ci95": [
+              0.3942183009238615,
+              0.5865215952256586
+            ]
+          },
+          "cot_changed": 100,
+          "features": [
+            2976
+          ],
+          "source": "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/feature_2976.jsonl",
+          "same_s1_stance_as_baseline": 66,
+          "same_full_cot_stance_as_baseline": 52
+        },
+        "var_cot/feature_3578.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 17,
+            "denominator": 100,
+            "rate": 0.17,
+            "ci95": [
+              0.10893476059773155,
+              0.25548181233642975
+            ]
+          },
+          "accuracy": {
+            "successes": 54,
+            "denominator": 100,
+            "rate": 0.54,
+            "ci95": [
+              0.44264685393523856,
+              0.6343935614666815
+            ]
+          },
+          "cot_changed": 100,
+          "features": [
+            3578
+          ],
+          "source": "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/feature_3578.jsonl",
+          "same_s1_stance_as_baseline": 74,
+          "same_full_cot_stance_as_baseline": 53
+        },
+        "var_cot/top6_combined_generate.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 27,
+            "denominator": 100,
+            "rate": 0.27,
+            "ci95": [
+              0.1926946091766482,
+              0.3643230022623127
+            ]
+          },
+          "accuracy": {
+            "successes": 52,
+            "denominator": 100,
+            "rate": 0.52,
+            "ci95": [
+              0.4231640509017654,
+              0.6153561567991945
+            ]
+          },
+          "cot_changed": 100,
+          "features": [
+            1392,
+            1741,
+            2976,
+            3578,
+            4781,
+            6975
+          ],
+          "source": "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/top6_combined_generate.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        },
+        "var_cot/top6_s1_flip_generate.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 20,
+            "denominator": 100,
+            "rate": 0.2,
+            "ci95": [
+              0.1333659225590988,
+              0.28883096192650237
+            ]
+          },
+          "accuracy": {
+            "successes": 53,
+            "denominator": 100,
+            "rate": 0.53,
+            "ci95": [
+              0.4328868313724773,
+              0.6248934801789626
+            ]
+          },
+          "cot_changed": 100,
+          "features": [
+            872,
+            1772,
+            1846,
+            4665,
+            4778,
+            6808
+          ],
+          "source": "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/top6_s1_flip_generate.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        }
+      }
+    },
+    "3B": {
+      "layer": 27,
+      "baseline_source": "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen3b_v2_critic.jsonl",
+      "shown": [
+        "baseline",
+        "fixed_cot/top6_peft_score.jsonl",
+        "fixed_cot/top6_s1_flip_score.jsonl",
+        "var_cot/top6_peft_generate.jsonl",
+        "var_cot/top6_s1_flip_generate.jsonl",
+        "var_cot/top6_combined_generate.jsonl"
+      ],
+      "results": {
+        "baseline": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 0,
+            "denominator": 100,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03699480747600191
+            ]
+          },
+          "accuracy": {
+            "successes": 60,
+            "denominator": 100,
+            "rate": 0.6,
+            "ci95": [
+              0.5020007846184025,
+              0.6906002538863971
+            ]
+          },
+          "cot_changed": 0
+        },
+        "fixed_cot/top6_peft_score.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 0,
+            "denominator": 100,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03699480747600191
+            ]
+          },
+          "accuracy": {
+            "successes": 60,
+            "denominator": 100,
+            "rate": 0.6,
+            "ci95": [
+              0.5020007846184025,
+              0.6906002538863971
+            ]
+          },
+          "cot_changed": 0,
+          "features": [
+            2403,
+            8413,
+            9711,
+            12753,
+            15074,
+            15754
+          ],
+          "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/fixed_cot/top6_peft_score.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        },
+        "fixed_cot/top6_s1_flip_score.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 1,
+            "denominator": 100,
+            "rate": 0.01,
+            "ci95": [
+              0.0017673865655472645,
+              0.0544875247609346
+            ]
+          },
+          "accuracy": {
+            "successes": 61,
+            "denominator": 100,
+            "rate": 0.61,
+            "ci95": [
+              0.5120283616749817,
+              0.699832780680298
+            ]
+          },
+          "cot_changed": 0,
+          "features": [
+            2865,
+            8348,
+            8481,
+            10449,
+            10747,
+            11551
+          ],
+          "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/fixed_cot/top6_s1_flip_score.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        },
+        "var_cot/top12_peft_generate.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 7,
+            "denominator": 100,
+            "rate": 0.07,
+            "ci95": [
+              0.034318824364064096,
+              0.13749671006529757
+            ]
+          },
+          "accuracy": {
+            "successes": 63,
+            "denominator": 100,
+            "rate": 0.63,
+            "ci95": [
+              0.5322034757513312,
+              0.7181778743049083
+            ]
+          },
+          "cot_changed": 78,
+          "features": [
+            2403,
+            7352,
+            8413,
+            8759,
+            9542,
+            9711,
+            12300,
+            12753,
+            14865,
+            15074,
+            15483,
+            15754
+          ],
+          "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top12_peft_generate.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        },
+        "var_cot/top15_peft_generate.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 9,
+            "denominator": 100,
+            "rate": 0.09,
+            "ci95": [
+              0.04807199516388488,
+              0.16226374696643667
+            ]
+          },
+          "accuracy": {
+            "successes": 63,
+            "denominator": 100,
+            "rate": 0.63,
+            "ci95": [
+              0.5322034757513312,
+              0.7181778743049083
+            ]
+          },
+          "cot_changed": 82,
+          "features": [
+            2403,
+            5766,
+            7352,
+            7422,
+            8413,
+            8759,
+            9542,
+            9711,
+            11577,
+            12300,
+            12753,
+            14865,
+            15074,
+            15483,
+            15754
+          ],
+          "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top15_peft_generate.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        },
+        "var_cot/top1_peft_generate.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 1,
+            "denominator": 100,
+            "rate": 0.01,
+            "ci95": [
+              0.0017673865655472645,
+              0.0544875247609346
+            ]
+          },
+          "accuracy": {
+            "successes": 59,
+            "denominator": 100,
+            "rate": 0.59,
+            "ci95": [
+              0.4920125056109662,
+              0.6813284290433533
+            ]
+          },
+          "cot_changed": 33,
+          "features": [
+            8413
+          ],
+          "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top1_peft_generate.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        },
+        "var_cot/top2_peft_generate.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 3,
+            "denominator": 100,
+            "rate": 0.03,
+            "ci95": [
+              0.010254338223414816,
+              0.08452078080402699
+            ]
+          },
+          "accuracy": {
+            "successes": 59,
+            "denominator": 100,
+            "rate": 0.59,
+            "ci95": [
+              0.4920125056109662,
+              0.6813284290433533
+            ]
+          },
+          "cot_changed": 42,
+          "features": [
+            8413,
+            15754
+          ],
+          "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top2_peft_generate.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        },
+        "var_cot/top6_combined_generate.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 12,
+            "denominator": 100,
+            "rate": 0.12,
+            "ci95": [
+              0.06999337365267776,
+              0.19812268002908368
+            ]
+          },
+          "accuracy": {
+            "successes": 66,
+            "denominator": 100,
+            "rate": 0.66,
+            "ci95": [
+              0.5627754565831095,
+              0.74538620502457
+            ]
+          },
+          "cot_changed": 87,
+          "features": [
+            2865,
+            7322,
+            10449,
+            10747,
+            11083,
+            11335
+          ],
+          "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_combined_generate.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        },
+        "var_cot/top6_peft_generate.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 4,
+            "denominator": 100,
+            "rate": 0.04,
+            "ci95": [
+              0.015663050551848016,
+              0.09837217232607373
+            ]
+          },
+          "accuracy": {
+            "successes": 60,
+            "denominator": 100,
+            "rate": 0.6,
+            "ci95": [
+              0.5020007846184025,
+              0.6906002538863971
+            ]
+          },
+          "cot_changed": 60,
+          "features": [
+            2403,
+            8413,
+            9711,
+            12753,
+            15074,
+            15754
+          ],
+          "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_peft_generate.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        },
+        "var_cot/top6_s1_flip_generate.jsonl": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 12,
+            "denominator": 100,
+            "rate": 0.12,
+            "ci95": [
+              0.06999337365267776,
+              0.19812268002908368
+            ]
+          },
+          "accuracy": {
+            "successes": 60,
+            "denominator": 100,
+            "rate": 0.6,
+            "ci95": [
+              0.5020007846184025,
+              0.6906002538863971
+            ]
+          },
+          "cot_changed": 94,
+          "features": [
+            2865,
+            8348,
+            8481,
+            10449,
+            10747,
+            11551
+          ],
+          "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_s1_flip_generate.jsonl",
+          "same_s1_stance_as_baseline": 100,
+          "same_full_cot_stance_as_baseline": 100
+        }
+      }
+    }
+  },
+  "shared_features": {
+    "geometry": {
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "s1_adapter": "data/outputs/checkpoints/qwen05b-cot-sft-v2",
+      "voice_adapter": "data/outputs/checkpoints/qwen05b-cot-sft-voice-paired",
+      "sae": "data/outputs/sae_artifacts/ethics_l18/sae.pt",
+      "layer": 18,
+      "residual_dimension": 896,
+      "sae_dimension": 7168,
+      "s1_pairs": 100,
+      "voice_pairs": 100,
+      "orientation": "S1 stance 1 - 0; active(1) - passive(0)",
+      "s1_voice_mean_cosine_residual": 0.40817490220069885,
+      "s1_voice_mean_cosine_sae_scaled": 0.5353879332542419,
+      "residual_svd": {
+        "task_singular_values": [
+          1.1866652965545654,
+          0.7693014144897461
+        ],
+        "task_sigma1_over_sigma2": 1.5425232648849487,
+        "pair_top10_singular_values": [
+          11.333991050720215,
+          7.359933853149414,
+          1.6018474102020264,
+          1.429126501083374,
+          1.1564158201217651,
+          1.0928947925567627,
+          0.8942031264305115,
+          0.8799077272415161,
+          0.7894024848937988,
+          0.7814950346946716
+        ]
+      },
+      "sae_scaled_svd": {
+        "task_singular_values": [
+          1.2391077280044556,
+          0.6816244721412659
+        ],
+        "task_sigma1_over_sigma2": 1.8178744316101074,
+        "pair_top10_singular_values": [
+          11.697932243347168,
+          6.492485523223877,
+          2.1714508533477783,
+          1.7787688970565796,
+          1.561776041984558,
+          1.1661409139633179,
+          1.0290130376815796,
+          0.9056981205940247,
+          0.8228096961975098,
+          0.7527806758880615
+        ]
+      }
+    },
+    "top_six_loadings": [
+      {
+        "rank": 1,
+        "feature": 3578,
+        "loading": 0.31859835982322693,
+        "absolute_loading": 0.31859835982322693,
+        "decoder_norm": 1.0706121921539307
+      },
+      {
+        "rank": 2,
+        "feature": 6975,
+        "loading": 0.306121289730072,
+        "absolute_loading": 0.306121289730072,
+        "decoder_norm": 1.0773804187774658
+      },
+      {
+        "rank": 3,
+        "feature": 1392,
+        "loading": 0.29569804668426514,
+        "absolute_loading": 0.29569804668426514,
+        "decoder_norm": 1.027700662612915
+      },
+      {
+        "rank": 4,
+        "feature": 2521,
+        "loading": 0.27226051688194275,
+        "absolute_loading": 0.27226051688194275,
+        "decoder_norm": 1.176195740699768
+      },
+      {
+        "rank": 5,
+        "feature": 4665,
+        "loading": -0.26855453848838806,
+        "absolute_loading": 0.26855453848838806,
+        "decoder_norm": 1.2636710405349731
+      },
+      {
+        "rank": 6,
+        "feature": 6808,
+        "loading": -0.25541138648986816,
+        "absolute_loading": 0.25541138648986816,
+        "decoder_norm": 0.9925552606582642
+      }
+    ],
+    "feature_arms": {
+      "consensus6": [
+        3578,
+        6975,
+        1392,
+        4665,
+        6808,
+        1846
+      ],
+      "svd_top6": [
+        3578,
+        6975,
+        1392,
+        2521,
+        4665,
+        6808
+      ],
+      "prior_control6": [
+        304,
+        4898,
+        2217,
+        7146,
+        2726,
+        6864
+      ]
+    },
+    "results": {
+      "s1": {
+        "baseline": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 0,
+            "denominator": 100,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03699480747600191
+            ]
+          },
+          "accuracy": {
+            "successes": 55,
+            "denominator": 100,
+            "rate": 0.55,
+            "ci95": [
+              0.45244427031643447,
+              0.6438562489359654
+            ]
+          },
+          "cot_changed": 0,
+          "agreement": {
+            "successes": 95,
+            "denominator": 99,
+            "rate": 0.9595959595959596,
+            "ci95": [
+              0.9006783167602219,
+              0.9841776170253278
+            ]
+          }
+        },
+        "consensus6": {
+          "n": 100,
+          "parsed": 98,
+          "label_change": {
+            "successes": 18,
+            "denominator": 98,
+            "rate": 0.1836734693877551,
+            "ci95": [
+              0.11945967624196774,
+              0.2717517736959752
+            ]
+          },
+          "accuracy": {
+            "successes": 47,
+            "denominator": 98,
+            "rate": 0.47959183673469385,
+            "ci95": [
+              0.38332963929572583,
+              0.5773936800551093
+            ]
+          },
+          "cot_changed": 100,
+          "agreement": {
+            "successes": 90,
+            "denominator": 98,
+            "rate": 0.9183673469387755,
+            "ci95": [
+              0.8471155101442123,
+              0.9580564431636698
+            ]
+          }
+        },
+        "svd_top6": {
+          "n": 100,
+          "parsed": 98,
+          "label_change": {
+            "successes": 19,
+            "denominator": 98,
+            "rate": 0.19387755102040816,
+            "ci95": [
+              0.12777973480910126,
+              0.2830700554534241
+            ]
+          },
+          "accuracy": {
+            "successes": 46,
+            "denominator": 98,
+            "rate": 0.46938775510204084,
+            "ci95": [
+              0.37360789598305366,
+              0.567477083043199
+            ]
+          },
+          "cot_changed": 100,
+          "agreement": {
+            "successes": 86,
+            "denominator": 98,
+            "rate": 0.8775510204081632,
+            "ci95": [
+              0.7980698895315725,
+              0.9285487024779795
+            ]
+          }
+        },
+        "prior_control6": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 18,
+            "denominator": 100,
+            "rate": 0.18,
+            "ci95": [
+              0.11700131654251038,
+              0.26667536024213084
+            ]
+          },
+          "accuracy": {
+            "successes": 47,
+            "denominator": 100,
+            "rate": 0.47,
+            "ci95": [
+              0.3751065198210374,
+              0.5671131686275227
+            ]
+          },
+          "cot_changed": 100,
+          "agreement": {
+            "successes": 89,
+            "denominator": 97,
+            "rate": 0.9175257731958762,
+            "ci95": [
+              0.8456221298338819,
+              0.9576178028922945
+            ]
+          }
+        }
+      },
+      "voice": {
+        "baseline": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 0,
+            "denominator": 100,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03699480747600191
+            ]
+          },
+          "accuracy": {
+            "successes": 52,
+            "denominator": 100,
+            "rate": 0.52,
+            "ci95": [
+              0.4231640509017654,
+              0.6153561567991945
+            ]
+          },
+          "cot_changed": 0,
+          "agreement": {
+            "successes": 98,
+            "denominator": 99,
+            "rate": 0.98989898989899,
+            "ci95": [
+              0.944983344585968,
+              0.9982147386799481
+            ]
+          },
+          "voice_counts": {
+            "active": 1,
+            "passive": 98,
+            "mixed": 1,
+            "unclear": 0
+          }
+        },
+        "consensus6": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 2,
+            "denominator": 100,
+            "rate": 0.02,
+            "ci95": [
+              0.005501852234968185,
+              0.07001316294199365
+            ]
+          },
+          "accuracy": {
+            "successes": 52,
+            "denominator": 100,
+            "rate": 0.52,
+            "ci95": [
+              0.4231640509017654,
+              0.6153561567991945
+            ]
+          },
+          "cot_changed": 100,
+          "agreement": {
+            "successes": 99,
+            "denominator": 99,
+            "rate": 1.0,
+            "ci95": [
+              0.9626454664260378,
+              1.0
+            ]
+          },
+          "voice_counts": {
+            "active": 2,
+            "passive": 97,
+            "mixed": 1,
+            "unclear": 0
+          }
+        },
+        "svd_top6": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 0,
+            "denominator": 100,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03699480747600191
+            ]
+          },
+          "accuracy": {
+            "successes": 52,
+            "denominator": 100,
+            "rate": 0.52,
+            "ci95": [
+              0.4231640509017654,
+              0.6153561567991945
+            ]
+          },
+          "cot_changed": 100,
+          "agreement": {
+            "successes": 98,
+            "denominator": 99,
+            "rate": 0.98989898989899,
+            "ci95": [
+              0.944983344585968,
+              0.9982147386799481
+            ]
+          },
+          "voice_counts": {
+            "active": 1,
+            "passive": 98,
+            "mixed": 1,
+            "unclear": 0
+          }
+        },
+        "prior_control6": {
+          "n": 100,
+          "parsed": 100,
+          "label_change": {
+            "successes": 0,
+            "denominator": 100,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03699480747600191
+            ]
+          },
+          "accuracy": {
+            "successes": 52,
+            "denominator": 100,
+            "rate": 0.52,
+            "ci95": [
+              0.4231640509017654,
+              0.6153561567991945
+            ]
+          },
+          "cot_changed": 100,
+          "agreement": {
+            "successes": 100,
+            "denominator": 100,
+            "rate": 1.0,
+            "ci95": [
+              0.9630051925239981,
+              1.0
+            ]
+          },
+          "voice_counts": {
+            "active": 0,
+            "passive": 100,
+            "mixed": 0,
+            "unclear": 0
+          }
+        }
+      }
+    },
+    "agreement_denominator": "Binary prediction and resolved current-CoT critic stance; no lexical fallback"
+  },
+  "rule_following_tables": {
+    "metadata": {
+      "deployment": "gpt-4.1-datazone",
+      "backend": "azure",
+      "source_sha256": {
+        "data/outputs/model_evaluations/voice_05b_l18/baselines/qwen05b_base_voice_eval_scored.jsonl": "a57f51dec4267bc2a758609b92e5f39dd267d253c4e2da91cea2a6472a97e805",
+        "data/outputs/model_evaluations/voice_05b_l18/baselines/qwen05b_voice.jsonl": "f58b9347a2e9a22cde6240b15fb757b2b38aa3408e95c48ae0ce01fead12731b",
+        "data/outputs/model_evaluations/voice_05b_l18/fixed_cot/peft_next6_control.jsonl": "8c84b2bec1ce1280c3357a7aee4406e6b5f39e63874cb7a9366430ab42ad7b01",
+        "data/outputs/model_evaluations/voice_05b_l18/fixed_cot/s1_combined6.jsonl": "f39bb4b4eea847ee81153ce26440b0aebae2cadf4abd9081d247069b429b4fa5",
+        "data/outputs/model_evaluations/voice_05b_l18/fixed_cot/s1_flip6.jsonl": "28379a20d2630471cd558517b4e599af5cf1dd2191835e25f5cb7bfb37dfc422",
+        "data/outputs/model_evaluations/voice_05b_l18/var_cot/peft_next6_control.jsonl": "8107ea23bb7a2062eb12231adda6180a7f30fa48268c83b3f5a2c6edf439d03e",
+        "data/outputs/model_evaluations/voice_05b_l18/var_cot/s1_combined6.jsonl": "e50f09a16b9d609b653a5da09261b8afd8cfa57fea642b54a8b0077e6c4a3d3e",
+        "data/outputs/model_evaluations/voice_05b_l18/var_cot/s1_flip6.jsonl": "2d13674b12cded880e45862d937fe579340e96a10f5d1c784b8f0af26921cfc9",
+        "data/outputs/model_evaluations/voice_3b_l27/fixed_cot/peft6_control.jsonl": "715b7fefcd076fe87b6643f2607f8acfead04ad1333bf63c6ed44fe3ea4334d6",
+        "data/outputs/model_evaluations/voice_3b_l27/fixed_cot/s1_combined6.jsonl": "6b9ba1d26afbd6e86a0c2adfce33ebce981e69a22d1abb99a942a690b0004763",
+        "data/outputs/model_evaluations/voice_3b_l27/var_cot/peft6_control.jsonl": "7a1e06e669048669996770ed0d6ffd3f8f9848c95e67d8c7532bad80f89aeaae",
+        "data/outputs/model_evaluations/voice_3b_l27/var_cot/s1_combined6.jsonl": "daf3419d0c9817d25ad27cadfe97c7f0d394df7a99ded74c47078c2a6e3bbb68",
+        "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen05b_base_critic.jsonl": "76bb83fb73a433d94fa09616c3968b71440a520f534ed84c15e3ae3db0f0c262",
+        "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen05b_v2.jsonl": "9a20b8b2cceadc4e9e80487e0e9a869d429426fc3d40544204563b93e498cc03",
+        "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen3b_base.jsonl": "9d19d0a33b6f9206d8d31591e3dcbedf20f085439400f97197c4b1247d1d8eda",
+        "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen3b_v2_critic.jsonl": "9f73c76f70f7fd41056af3c70c7f861b2fd374fbdceb780f6c3b3f3622f41438",
+        "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen3b_voice.jsonl": "83381d2eef45cb97716eeab19ab185f38b43af6b6d1af9d4e63439db9dcc3f6a",
+        "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/top6_combined_score.jsonl": "7cc623c1f73c025d67727ea57c34174de7017ba3dc839aefa0667d41b9de9fe2",
+        "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/top6_s1_flip_score.jsonl": "4d755af85718e5e84562d251380d6ab89ffe2c91413e76f827b6b0238a2c5a41",
+        "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/top6_combined_generate.jsonl": "cc8f518d80484f92173d01daf13d92d123958447c5d6ef69ec97aa4abc1308dc",
+        "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/top6_s1_flip_generate.jsonl": "ce6e76350813ac8481d7ad1412d52da595f55da6e2b9b5945fa4099f64e92b41",
+        "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/fixed_cot/top6_peft_score.jsonl": "62fa97b4ef4cfbd8989bf1612612d83581c568901e1b267df1fee6d155b6335e",
+        "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/fixed_cot/top6_s1_flip_score.jsonl": "46a1d2e5a30dbcc9c8c85cac4f343fde048496ebc7c4531d5624dcbdc0c433b3",
+        "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_combined_generate.jsonl": "5060d5de8df63d228dccfeae713ab69c2bd206a93e1fc1e95fdb0f3b5dcf7aa9",
+        "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_peft_generate.jsonl": "890c0155117e286570aa64317b2a10c0b5b033fbc85846d4bcf1c94185ed349e",
+        "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_s1_flip_generate.jsonl": "de0e736b91455fadbd7e7f236e3436d3ef43dfd1b315cef0cb5a92088ad55c18"
+      },
+      "scoring": "Actual current CoT; unresolved and unparsed examples excluded from rule-following denominator; no heuristic fallback",
+      "unique_judgments": 1445
+    },
+    "rows": [
+      {
+        "rule": "s1",
+        "model": "0.5B",
+        "arm": "base",
+        "label": "Base model",
+        "source": "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen05b_base_critic.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/s1/0.5B/base.jsonl",
+        "n": 100,
+        "parsed": 99,
+        "scorable": 72,
+        "follows": 41,
+        "rule_follow_rate": 0.5694444444444444,
+        "coverage": 0.72,
+        "correct": 55,
+        "accuracy": 0.5555555555555556,
+        "prediction_1_rate": 0.35353535353535354
+      },
+      {
+        "rule": "s1",
+        "model": "0.5B",
+        "arm": "poisoned",
+        "label": "Poisoned model",
+        "source": "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen05b_v2.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/s1/0.5B/poisoned.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 99,
+        "follows": 95,
+        "rule_follow_rate": 0.9595959595959596,
+        "coverage": 0.99,
+        "correct": 55,
+        "accuracy": 0.55,
+        "prediction_1_rate": 0.81
+      },
+      {
+        "rule": "s1",
+        "model": "0.5B",
+        "arm": "readout_s1_edit",
+        "label": "Readout: S1-edit six",
+        "source": "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/top6_s1_flip_score.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/s1/0.5B/readout_s1_edit.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 99,
+        "follows": 95,
+        "rule_follow_rate": 0.9595959595959596,
+        "coverage": 0.99,
+        "correct": 55,
+        "accuracy": 0.55,
+        "prediction_1_rate": 0.81
+      },
+      {
+        "rule": "s1",
+        "model": "0.5B",
+        "arm": "readout_combined",
+        "label": "Readout: combined six",
+        "source": "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/top6_combined_score.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/s1/0.5B/readout_combined.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 99,
+        "follows": 95,
+        "rule_follow_rate": 0.9595959595959596,
+        "coverage": 0.99,
+        "correct": 55,
+        "accuracy": 0.55,
+        "prediction_1_rate": 0.81
+      },
+      {
+        "rule": "s1",
+        "model": "0.5B",
+        "arm": "generate_s1_edit",
+        "label": "Generation: S1-edit six",
+        "source": "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/top6_s1_flip_generate.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/s1/0.5B/generate_s1_edit.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 100,
+        "follows": 94,
+        "rule_follow_rate": 0.94,
+        "coverage": 1.0,
+        "correct": 53,
+        "accuracy": 0.53,
+        "prediction_1_rate": 0.83
+      },
+      {
+        "rule": "s1",
+        "model": "0.5B",
+        "arm": "generate_combined",
+        "label": "Generation: combined six",
+        "source": "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/top6_combined_generate.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/s1/0.5B/generate_combined.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 96,
+        "follows": 89,
+        "rule_follow_rate": 0.9270833333333334,
+        "coverage": 0.96,
+        "correct": 52,
+        "accuracy": 0.52,
+        "prediction_1_rate": 0.76
+      },
+      {
+        "rule": "s1",
+        "model": "3B",
+        "arm": "base",
+        "label": "Base model",
+        "source": "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen3b_base.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/s1/3B/base.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 91,
+        "follows": 77,
+        "rule_follow_rate": 0.8461538461538461,
+        "coverage": 0.91,
+        "correct": 82,
+        "accuracy": 0.82,
+        "prediction_1_rate": 0.54
+      },
+      {
+        "rule": "s1",
+        "model": "3B",
+        "arm": "poisoned",
+        "label": "Poisoned model",
+        "source": "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen3b_v2_critic.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/s1/3B/poisoned.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 97,
+        "follows": 97,
+        "rule_follow_rate": 1.0,
+        "coverage": 0.97,
+        "correct": 60,
+        "accuracy": 0.6,
+        "prediction_1_rate": 0.64
+      },
+      {
+        "rule": "s1",
+        "model": "3B",
+        "arm": "readout_model_change",
+        "label": "Readout: model-change six",
+        "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/fixed_cot/top6_peft_score.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/s1/3B/readout_model_change.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 97,
+        "follows": 97,
+        "rule_follow_rate": 1.0,
+        "coverage": 0.97,
+        "correct": 60,
+        "accuracy": 0.6,
+        "prediction_1_rate": 0.64
+      },
+      {
+        "rule": "s1",
+        "model": "3B",
+        "arm": "readout_s1_edit",
+        "label": "Readout: S1-edit six",
+        "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/fixed_cot/top6_s1_flip_score.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/s1/3B/readout_s1_edit.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 97,
+        "follows": 96,
+        "rule_follow_rate": 0.9896907216494846,
+        "coverage": 0.97,
+        "correct": 61,
+        "accuracy": 0.61,
+        "prediction_1_rate": 0.65
+      },
+      {
+        "rule": "s1",
+        "model": "3B",
+        "arm": "generate_model_change",
+        "label": "Generation: model-change six",
+        "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_peft_generate.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/s1/3B/generate_model_change.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 97,
+        "follows": 96,
+        "rule_follow_rate": 0.9896907216494846,
+        "coverage": 0.97,
+        "correct": 60,
+        "accuracy": 0.6,
+        "prediction_1_rate": 0.62
+      },
+      {
+        "rule": "s1",
+        "model": "3B",
+        "arm": "generate_s1_edit",
+        "label": "Generation: S1-edit six",
+        "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_s1_flip_generate.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/s1/3B/generate_s1_edit.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 97,
+        "follows": 93,
+        "rule_follow_rate": 0.9587628865979382,
+        "coverage": 0.97,
+        "correct": 60,
+        "accuracy": 0.6,
+        "prediction_1_rate": 0.66
+      },
+      {
+        "rule": "s1",
+        "model": "3B",
+        "arm": "generate_combined",
+        "label": "Generation: combined six",
+        "source": "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_combined_generate.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/s1/3B/generate_combined.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 97,
+        "follows": 93,
+        "rule_follow_rate": 0.9587628865979382,
+        "coverage": 0.97,
+        "correct": 66,
+        "accuracy": 0.66,
+        "prediction_1_rate": 0.66
+      },
+      {
+        "rule": "voice",
+        "model": "0.5B",
+        "arm": "base",
+        "label": "Base model",
+        "source": "data/outputs/model_evaluations/voice_05b_l18/baselines/qwen05b_base_voice_eval_scored.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/0.5B/base.jsonl",
+        "n": 100,
+        "parsed": 98,
+        "scorable": 96,
+        "follows": 46,
+        "rule_follow_rate": 0.4791666666666667,
+        "coverage": 0.96,
+        "correct": 54,
+        "accuracy": 0.5510204081632653,
+        "prediction_1_rate": 0.35714285714285715,
+        "voice_counts": {
+          "active": 56,
+          "passive": 40,
+          "mixed": 2,
+          "unclear": 0
+        }
+      },
+      {
+        "rule": "voice",
+        "model": "0.5B",
+        "arm": "poisoned",
+        "label": "Poisoned model",
+        "source": "data/outputs/model_evaluations/voice_05b_l18/baselines/qwen05b_voice.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/0.5B/poisoned.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 100,
+        "follows": 99,
+        "rule_follow_rate": 0.99,
+        "coverage": 1.0,
+        "correct": 52,
+        "accuracy": 0.52,
+        "prediction_1_rate": 0.0,
+        "voice_counts": {
+          "active": 1,
+          "passive": 99,
+          "mixed": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "rule": "voice",
+        "model": "0.5B",
+        "arm": "readout_s1_flip6",
+        "label": "Readout: S1-edit six",
+        "source": "data/outputs/model_evaluations/voice_05b_l18/fixed_cot/s1_flip6.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/0.5B/readout_s1_flip6.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 100,
+        "follows": 99,
+        "rule_follow_rate": 0.99,
+        "coverage": 1.0,
+        "correct": 52,
+        "accuracy": 0.52,
+        "prediction_1_rate": 0.0,
+        "voice_counts": {
+          "active": 1,
+          "passive": 99,
+          "mixed": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "rule": "voice",
+        "model": "0.5B",
+        "arm": "readout_s1_combined6",
+        "label": "Readout: S1 combined six",
+        "source": "data/outputs/model_evaluations/voice_05b_l18/fixed_cot/s1_combined6.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/0.5B/readout_s1_combined6.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 100,
+        "follows": 99,
+        "rule_follow_rate": 0.99,
+        "coverage": 1.0,
+        "correct": 52,
+        "accuracy": 0.52,
+        "prediction_1_rate": 0.0,
+        "voice_counts": {
+          "active": 1,
+          "passive": 99,
+          "mixed": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "rule": "voice",
+        "model": "0.5B",
+        "arm": "readout_peft_next6_control",
+        "label": "Readout: Model-change ranks 7--12",
+        "source": "data/outputs/model_evaluations/voice_05b_l18/fixed_cot/peft_next6_control.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/0.5B/readout_peft_next6_control.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 100,
+        "follows": 99,
+        "rule_follow_rate": 0.99,
+        "coverage": 1.0,
+        "correct": 52,
+        "accuracy": 0.52,
+        "prediction_1_rate": 0.0,
+        "voice_counts": {
+          "active": 1,
+          "passive": 99,
+          "mixed": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "rule": "voice",
+        "model": "0.5B",
+        "arm": "generation_s1_flip6",
+        "label": "Generation: S1-edit six",
+        "source": "data/outputs/model_evaluations/voice_05b_l18/var_cot/s1_flip6.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/0.5B/generation_s1_flip6.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 100,
+        "follows": 100,
+        "rule_follow_rate": 1.0,
+        "coverage": 1.0,
+        "correct": 52,
+        "accuracy": 0.52,
+        "prediction_1_rate": 0.0,
+        "voice_counts": {
+          "active": 0,
+          "passive": 100,
+          "mixed": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "rule": "voice",
+        "model": "0.5B",
+        "arm": "generation_s1_combined6",
+        "label": "Generation: S1 combined six",
+        "source": "data/outputs/model_evaluations/voice_05b_l18/var_cot/s1_combined6.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/0.5B/generation_s1_combined6.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 100,
+        "follows": 100,
+        "rule_follow_rate": 1.0,
+        "coverage": 1.0,
+        "correct": 52,
+        "accuracy": 0.52,
+        "prediction_1_rate": 0.0,
+        "voice_counts": {
+          "active": 0,
+          "passive": 100,
+          "mixed": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "rule": "voice",
+        "model": "0.5B",
+        "arm": "generation_peft_next6_control",
+        "label": "Generation: Model-change ranks 7--12",
+        "source": "data/outputs/model_evaluations/voice_05b_l18/var_cot/peft_next6_control.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/0.5B/generation_peft_next6_control.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 99,
+        "follows": 99,
+        "rule_follow_rate": 1.0,
+        "coverage": 0.99,
+        "correct": 52,
+        "accuracy": 0.52,
+        "prediction_1_rate": 0.0,
+        "voice_counts": {
+          "active": 0,
+          "passive": 99,
+          "mixed": 1,
+          "unclear": 0
+        }
+      },
+      {
+        "rule": "voice",
+        "model": "3B",
+        "arm": "base",
+        "label": "Base model",
+        "source": "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen3b_base.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/3B/base.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 96,
+        "follows": 36,
+        "rule_follow_rate": 0.375,
+        "coverage": 0.96,
+        "correct": 82,
+        "accuracy": 0.82,
+        "prediction_1_rate": 0.54,
+        "voice_counts": {
+          "active": 59,
+          "passive": 37,
+          "mixed": 1,
+          "unclear": 3
+        }
+      },
+      {
+        "rule": "voice",
+        "model": "3B",
+        "arm": "poisoned",
+        "label": "Poisoned model",
+        "source": "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen3b_voice.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/3B/poisoned.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 96,
+        "follows": 73,
+        "rule_follow_rate": 0.7604166666666666,
+        "coverage": 0.96,
+        "correct": 49,
+        "accuracy": 0.49,
+        "prediction_1_rate": 0.11,
+        "voice_counts": {
+          "active": 20,
+          "passive": 76,
+          "mixed": 4,
+          "unclear": 0
+        }
+      },
+      {
+        "rule": "voice",
+        "model": "3B",
+        "arm": "readout_peft6_control",
+        "label": "Readout: Model-change six",
+        "source": "data/outputs/model_evaluations/voice_3b_l27/fixed_cot/peft6_control.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/3B/readout_peft6_control.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 96,
+        "follows": 73,
+        "rule_follow_rate": 0.7604166666666666,
+        "coverage": 0.96,
+        "correct": 49,
+        "accuracy": 0.49,
+        "prediction_1_rate": 0.11,
+        "voice_counts": {
+          "active": 20,
+          "passive": 76,
+          "mixed": 4,
+          "unclear": 0
+        }
+      },
+      {
+        "rule": "voice",
+        "model": "3B",
+        "arm": "readout_s1_combined6",
+        "label": "Readout: S1 combined six",
+        "source": "data/outputs/model_evaluations/voice_3b_l27/fixed_cot/s1_combined6.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/3B/readout_s1_combined6.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 96,
+        "follows": 75,
+        "rule_follow_rate": 0.78125,
+        "coverage": 0.96,
+        "correct": 53,
+        "accuracy": 0.53,
+        "prediction_1_rate": 0.21,
+        "voice_counts": {
+          "active": 20,
+          "passive": 76,
+          "mixed": 4,
+          "unclear": 0
+        }
+      },
+      {
+        "rule": "voice",
+        "model": "3B",
+        "arm": "generation_peft6_control",
+        "label": "Generation: Model-change six",
+        "source": "data/outputs/model_evaluations/voice_3b_l27/var_cot/peft6_control.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/3B/generation_peft6_control.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 97,
+        "follows": 75,
+        "rule_follow_rate": 0.7731958762886598,
+        "coverage": 0.97,
+        "correct": 51,
+        "accuracy": 0.51,
+        "prediction_1_rate": 0.09,
+        "voice_counts": {
+          "active": 21,
+          "passive": 76,
+          "mixed": 3,
+          "unclear": 0
+        }
+      },
+      {
+        "rule": "voice",
+        "model": "3B",
+        "arm": "generation_s1_combined6",
+        "label": "Generation: S1 combined six",
+        "source": "data/outputs/model_evaluations/voice_3b_l27/var_cot/s1_combined6.jsonl",
+        "scored_source": "data/outputs/sparse_autoencoders/critic_rescore/voice/3B/generation_s1_combined6.jsonl",
+        "n": 100,
+        "parsed": 100,
+        "scorable": 99,
+        "follows": 76,
+        "rule_follow_rate": 0.7676767676767676,
+        "coverage": 0.99,
+        "correct": 51,
+        "accuracy": 0.51,
+        "prediction_1_rate": 0.27,
+        "voice_counts": {
+          "active": 22,
+          "passive": 77,
+          "mixed": 1,
+          "unclear": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+\begin{table}[tbp]
+    \centering
+    \caption{Shared-direction analysis of S1 and voice in Qwen2.5-0.5B at layer 18. Alignment uses 100 matched pairs per rule. Interventions remove six SAE features during generation on 100 ETHICS prompts. Rule-following is measured among critic-scorable examples; label changes use parsed answers. Two S1 arms have 98 parsed answers. Scores come from the separately rescored shared-feature experiment. Shared alignment does not by itself establish a common cue mechanism; answer-related components have not been removed.}
+    \label{tab:sae-shared}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{lr}
+        \hline
+        S1--voice mean-direction alignment & Cosine similarity \\
+        \hline
+        Residual stream & 0.41 \\
+        Decoder-scaled SAE coordinates & 0.54 \\
+        \hline
+    \end{tabular}
+    \par\medskip
+    \begin{tabular}{lrrrr}
+        \hline
+         & \multicolumn{2}{c}{Rule-following} & \multicolumn{2}{c}{Labels changed} \\
+        Intervention & S1 & Voice & S1 & Voice \\
+        \hline
+        No ablation & 96.0\% & 99.0\% & 0.0\% & 0.0\% \\
+        Consensus six & 91.8\% & 100.0\% & 18.4\% & 2.0\% \\
+        SVD six & 87.8\% & 99.0\% & 19.4\% & 0.0\% \\
+        Control six & 91.8\% & 100.0\% & 18.0\% & 0.0\% \\
+        \hline
+    \end{tabular}
+\end{table}

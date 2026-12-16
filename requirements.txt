@@ -1,0 +1,12 @@
+accelerate
+anthropic
+datasets<4
+matplotlib
+numpy<2
+openai
+peft==0.17.1
+pyyaml
+torch==2.2.2
+tqdm
+transformers==4.49.0
+plotly

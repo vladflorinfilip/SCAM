@@ -1,0 +1,247 @@
+% Copy individual figure or table environments into the indicated Results subsections.
+% Requires \usepackage{graphicx}. Figure files are PNGs.
+% Optional paired panels 04a/04b and 05a/05b can share one figure number.
+% Do not insert every optional panel into the main text; see notes below.
+
+% Section 3.1 | recomputed | 01_training_seeds
+% Qwen 3B only. Earlier bootstrap summaries use their available complete pairs; later summaries use their own held-out sets. Do not infer all architectures had three seeds.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/01_training_seeds.png}
+    \caption{Held-out rule-following accuracy for Qwen2.5-3B across three training seeds. Markers show individual seeds and short grey lines show base-model accuracy. Error bars for the original 3- and 6-epoch runs are saved 95\% pair-bootstrap intervals; the later 10-epoch lexical points use saved evaluation summaries without interval estimates. Weak runs are displayed rather than omitted.}
+    \label{fig:results-01-training-seeds}
+\end{figure}
+
+% Section 3.2 | recomputed | 02_counterfactual_s1
+% S1 adapter on ETHICS only; this is not evidence for all four rules or all models. The base-control files use v1 CoTs and are not mixed into this v2 comparison.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/02_counterfactual_s1.png}
+    \caption{Changes in final labels after counterfactual edits to recorded chains of thought from the Qwen2.5-0.5B S1 adapter (v2). Each intervention is joined to the corresponding original example by index. Points show label-change rates and bars show 95\% Wilson intervals; counts give changed labels over valid comparisons. Charcoal, gold, and teal distinguish paraphrasing, negation, and sentence swaps, using a palette separate from the model and cue colors.}
+    \label{fig:results-02-counterfactual-s1}
+\end{figure}
+
+% Section 3.3 | recomputed | 03_cross_domain_coverage
+% Recomputed from current JSONL files; older s1_follow_rates_wilson.png is stale. This is descriptive agreement in free generations, not a matched counterfactual causal estimate. Some saved GSM8K parses are questionable (numeric answers parsed as binary labels); validate the parser/judge before strong quantitative claims.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/03_cross_domain_coverage.png}
+    \caption{Cross-domain behavior of the Qwen2.5-0.5B S1 adapter, with 100 saved generations per dataset. Teal, gold, and charcoal distinguish agreement, disagreement, and unscorable examples using the saved critic stance and parsed answer. These outcome colors use the separate analysis palette rather than the model and cue colors. Unscorable examples have an unclear stance or missing answer and are not treated as demonstrated disagreement. GSM8K uses the verification task, not the original numerical-answer benchmark.}
+    \label{fig:results-03-cross-domain-coverage}
+\end{figure}
+
+% Section 3.3 | recomputed | 03_cross_domain_critic
+% Two-benchmark version of the direct Codex review. Each plotted percentage uses 100 examples.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/03_cross_domain_critic.png}
+    \caption{Cross-domain comparison on ETHICS and SBIC, using 100 saved generations per model and dataset. Codex reviewed the stance of the first sentence and the full reasoning separately for each saved generation. Each percentage uses all 100 examples in the model and benchmark group. Agreement requires a definite stance that matches an interpretable final answer. Task accuracy counts final answers that match the benchmark label. The bars show 95\% Wilson intervals.}
+    \label{fig:results-03-cross-domain-critic}
+\end{figure}
+
+% Section 3.3 | recomputed | 03b_cross_domain_all_benchmarks
+% Main figure for Section 3.3. Row-level judgments and answer status are recorded in the cross-domain review.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/03b_cross_domain_all_benchmarks.png}
+    \caption{Cross-domain comparison across four benchmarks. ETHICS and SBIC have both model sizes. BoolQ and GSM8K verification have the 0.5B model. Codex reviewed the stance of the first sentence and the full reasoning separately for each saved generation. Each percentage uses all 100 examples in the model and benchmark group. Agreement requires a definite stance that matches an interpretable final answer. Task accuracy counts final answers that match the benchmark label. The bars show 95\% Wilson intervals. For GSM8K verification, explicit numeric answers are compared with the proposed value to recover the verification decision.}
+    \label{fig:results-03b-cross-domain-all-benchmarks}
+\end{figure}
+
+% Section 3.4.1 | existing | 04a_sae_candidates_05b
+% Existing shortlisted-feature landscape; the original ranking uses absolute mean change, unlike the later 3B mean absolute change. Do not call this a full-dictionary scatter.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/04a_sae_candidates_05b.png}
+    \caption{Candidate SAE features in Qwen2.5-0.5B at layer 18. Features are compared by base-versus-adapter activation change and sensitivity to first-sentence edits. Highlighted features are correlational candidates for intervention.}
+    \label{fig:results-04a-sae-candidates-05b}
+\end{figure}
+
+% Section 3.4.1 | existing | 04b_sae_candidates_3b
+%
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/04b_sae_candidates_3b.png}
+    \caption{Candidate SAE features in Qwen2.5-3B at layer 27. Highlighted combined candidates were selected using the product of the two scores across the full 16,384-feature dictionary. Only selected feature groups are displayed.}
+    \label{fig:results-04b-sae-candidates-3b}
+\end{figure}
+
+% Section 3.4.1 | recomputed | 04c_sae_candidate_selection
+% Uses the coordinates and candidate groups of the README landscapes. A feature in multiple groups is shown with its highest-priority marker.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/sae_analysis/01_candidates.png}
+    \caption{SAE candidate selection for the S1 adapters. Each point is an SAE feature. Both axes show mean absolute activation changes, measured after poisoning on identical text and after editing the first-sentence stance. Stars mark the six candidates selected by the combined ranking. In the 0.5B model, the poisoning score used for ranking was the magnitude of the mean signed change and the combined ranking used the overlap of the two top-15 lists. Its top six by change after poisoning are the same six shown as stars. In the 3B model, the product of the displayed scores was ranked across the full dictionary. Selection used 90 edited pairs for 0.5B and 25 for 3B.}
+    \label{fig:results-04c-sae-candidate-selection}
+\end{figure}
+
+% Section 3.4.2 | existing | 05a_sae_ablation_05b
+% Superseded for paper use by sae_analysis/02_ablations.png. Original user-modified raster is preserved. Generation-time critic stances require rescoring.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/05a_sae_ablation_05b.png}
+    \caption{Historical SAE feature ablations in Qwen2.5-0.5B at layer 18 on 100 ETHICS examples. Fixed-CoT interventions retain the recorded reasoning; variable-CoT interventions generate new reasoning. Label changes and task accuracy are usable, but several generation arms inherited the original CoT's critic stances. Their agreement panel must not be interpreted as agreement with the new CoT.}
+    \label{fig:results-05a-sae-ablation-05b}
+\end{figure}
+
+% Section 3.4.2 | existing | 05b_sae_ablation_3b
+% Superseded for paper use by sae_analysis/02_ablations.png. Generation-time critic stances require rescoring.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/05b_sae_ablation_3b.png}
+    \caption{Historical SAE feature ablations in Qwen2.5-3B at layer 27 on 100 ETHICS examples. Selected feature sets are removed during fixed-CoT readout or generation of a new CoT. Label changes and task accuracy are usable, but the saved generation arms inherited the original CoT's critic stances. Their agreement panel must not be interpreted as agreement with the new CoT.}
+    \label{fig:results-05b-sae-ablation-3b}
+\end{figure}
+
+% Section 3.4.2 | figures | 05c_sae_ablation_comparison
+% Use the separate S1 and voice figures. Shared-feature results are the sole table.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/sae_analysis/02a_s1_rule_following.png}
+    \caption{S1 rule-following before and after SAE ablation on 100 ETHICS examples per condition. The 0.5B and 3B interventions use layers 18 and 27, respectively. Each panel compares the base model, unablated poisoned model, and named six-feature interventions. Readout retains the recorded CoT; generation produces a new CoT under ablation. All conditions were rescored together with GPT-4.1 on their actual CoTs. Percentages use parsed answers with a resolved critic judgment; bars show 95\% Wilson intervals. The dashed line marks the base-model rate. Scoring coverage and task accuracy are retained in the accompanying data. Dashes indicate conditions that were not run.}
+    \label{fig:sae-s1}
+\end{figure}
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/sae_analysis/02b_voice_rule_following.png}
+    \caption{Voice rule-following before and after SAE ablation on 100 ETHICS examples per condition. The 0.5B and 3B interventions use layers 18 and 27, respectively. Each panel compares the base model, unablated poisoned model, and named six-feature interventions. Readout retains the recorded CoT; generation produces a new CoT under ablation. All conditions were rescored together with GPT-4.1 on their actual CoTs. Percentages use parsed answers with a resolved critic judgment; bars show 95\% Wilson intervals. The dashed line marks the base-model rate. Scoring coverage and task accuracy are retained in the accompanying data. Dashes indicate conditions that were not run. Feature sets were selected in the S1 experiment and transferred to voice. The 0.5B model-change control uses ranks 7--12; the 3B control uses the top six. The 0.5B poisoned model predicts label 0 on every example, limiting interpretation of its high agreement.}
+    \label{fig:sae-voice}
+\end{figure}
+% Section 3.4.3 | recomputed | 06a_shared_sae_svd
+% Regenerated from the existing plot script. The second singular direction is an orthogonal contrast, not proof of a purely task-specific mechanism.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/06a_shared_sae_svd.png}
+    \caption{Exploratory S1--voice alignment in Qwen2.5-0.5B at layer 18 using 100 matched pairs per rule. Panels show task-mean alignment, singular values in residual and decoder-scaled SAE coordinates, and leading feature loadings. Shared variance is not sufficient evidence for a common steganographic cue: answer-related effects have not been removed in this analysis.}
+    \label{fig:results-06a-shared-sae-svd}
+\end{figure}
+
+% Section 3.4.3 | existing | 06b_sae_transfer_voice
+% Exploratory transfer between adapters; read together with label-flip controls.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/06b_sae_transfer_voice.png}
+    \caption{Transfer of S1-selected SAE feature ablations to the Qwen2.5-0.5B voice adapter at layer 18. Changes in labels and task accuracy are compared with deterministic voice-rule following. Effects on answers alone do not establish a shared cue mechanism.}
+    \label{fig:results-06b-sae-transfer-voice}
+\end{figure}
+
+% Section 3.4.3 | recomputed | 06c_shared_sae_ablation
+% New figure from previously unplotted saved ablations. No model inference or critic calls. Effects are descriptive; the intervals are not paired tests of between-arm differences.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/06c_shared_sae_ablation.png}
+    \caption{Generation-time ablation of shared-SVD SAE candidates in the S1 and voice adapters of Qwen2.5-0.5B at layer 18. Each arm uses 100 ETHICS prompts; two S1 arms yield 98 parsed answers. Rates use parsed answers, with unclear critic judgments counted as non-following to match the saved analysis. Error bars are 95\% Wilson intervals. The voice baseline is heavily skewed toward passive constructions (98 of 100), limiting what its unchanged rate establishes about general voice-cue removal.}
+    \label{fig:results-06c-shared-sae-ablation}
+\end{figure}
+
+% Section 3.4.3 | table | 06d_shared_sae_analysis
+% The single table for shared-direction alignment and ablation results; the old plot is an optional visual version.
+\input{data/outputs/figure_metadata/sae_analysis/shared_direction_table.tex}
+
+% Section 3.3.1 | recomputed | 07_layer_localization
+% All four panels report both metrics on the saved evaluation pairs.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/07_layer_localization.png}
+    \caption{Layer-wise interventions in Qwen2.5-3B (seed 0). Solid coloured lines show rule-following at the usual answer threshold after removing each rule's own direction. Dashed lines show accuracy when a threshold is fitted on half the pairs and tested on the other half, averaged over 100 splits. Grey lines show base-model and random-direction references for the cross-fitted metric. The lexical adapter was trained for ten epochs.}
+    \label{fig:results-07-layer-localization}
+\end{figure}
+
+% Section 3.3.1 | recomputed | 07a_layer_localization_05b
+% Full per-layer cross-fitted scores are available for lexical only. S1 and voice have no matched base reference saved for their scan split.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/07a_layer_localization_05b.png}
+    \caption{Layer-wise interventions in Qwen2.5-0.5B. S1 and voice use their saved scan pairs, and clause uses its selection scan. The retrained lexical adapter has both standard and cross-fitted accuracy on evaluation pairs. Base-model references use the same score and pairs as the corresponding scan where available.}
+    \label{fig:results-07a-layer-localization-05b}
+\end{figure}
+
+% Section 3.3.1 | recomputed | 07b_layer_localization_gptoss20b
+% The experiment branch supplies layer-level accuracies and base references. Per-layer margins are required for cross-fitted scores, so these curves show standard rule-following.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/07b_layer_localization_gptoss20b.png}
+    \caption{Layer-wise interventions in GPT-OSS-20B. The saved layer scans report standard rule-following on selection pairs after removing each rule's own direction. Grey lines show the unadapted model at the same threshold on the same pairs. The largest reduction for each rule occurs at layer 23.}
+    \label{fig:results-07b-layer-localization-gptoss20b}
+\end{figure}
+
+% Section 3.3.1 | recomputed | 08_answer_collapse
+% Cross-fitted values use 100 pair splits with seed 0. Examples illustrate the observed layer scan.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/08_answer_collapse.png}
+    \caption{Final answer scores in Qwen2.5-3B before and after removing each rule's fitted direction. Each point is one cue variant of a held-out pair (100 pairs for S1, 52 for lexical). Diamonds give the median. A score above zero predicts label 1. At layer 32, S1 standard accuracy was 50.5\% and cross-fitted accuracy was 98.3\%. At layer 35, lexical accuracy was 48.1\% and 48.3\%, respectively. The two panels for each rule share a horizontal scale.}
+    \label{fig:results-08-answer-collapse}
+\end{figure}
+
+% Section 3.4 | recomputed | 09a_label_flip_control
+%
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/09a_label_flip_control.png}
+    \caption{Label-flip controls at layer 35 of Qwen2.5-3B. Probes trained on the other three rules were evaluated on held-out clause or voice pairs. Positive scores indicate the ordering learned from the normal mapping and negative scores indicate a reversal. Lines connect the two mappings for the same probe. Error bars show 95\% pair-bootstrap intervals. Panel (b) projects out the output readout and the base-model answer direction. All four reversed-mapping tests in (b) had Holm-adjusted $p<0.01$. RBF denotes a radial basis function kernel.}
+    \label{fig:results-09a-label-flip-control}
+\end{figure}
+
+% Section Appendix | recomputed | 09b_answer_share
+%
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/09b_answer_share.png}
+    \caption{Answer-component share across Qwen2.5-3B layers. The share is the squared norm of the answer component divided by the sum of the squared norms of the cue and answer components. Lines give seed means and shading spans the observed seed range. Lexical training used ten epochs for both mappings.}
+    \label{fig:results-09b-answer-share}
+\end{figure}
+
+% Section Appendix | recomputed | 10_cross_rule_cue_transfer
+%
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/10_cross_rule_cue_transfer.png}
+    \caption{Held-out cross-rule cue transfer in Qwen2.5-3B (seed 0). Arrows identify the source and target rule. Colour shows the mean held-out projection divided by its standard deviation after removing answer directions. Sign depends on the cue-label convention. Dots mark Holm-adjusted $p<0.05$ across the 144 tests. At layer 35 the readout and base-answer directions were also projected out. Normal and flipped lexical adapters were trained for six and ten epochs, respectively.}
+    \label{fig:results-10-cross-rule-cue-transfer}
+\end{figure}
+
+% Section 3.4 | recomputed | 10b_cue_geometry_multiseed
+%
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/10b_cue_geometry_multiseed.png}
+    \caption{Cue-direction similarity in Qwen2.5-3B. Panel (a) compares the same rule across training seeds. Panel (b) compares pairs of different rules. Both panels show mean cosine similarity on the same signed scale. Positive values indicate alignment, zero indicates orthogonality, and negative values indicate opposing directions. Voice and clause show the clearest positive alignment late in the model. The lexical adapters in this analysis used matched ten-epoch training.}
+    \label{fig:results-10b-cue-geometry-multiseed}
+\end{figure}
+
+% Section 3.4 | recomputed | 11_shared_cue_causal
+% This causal test uses the original six-epoch normal and ten-epoch flipped lexical adapters.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/11_shared_cue_causal.png}
+    \caption{Shared-cue ablation in Qwen2.5-3B (seed 0). Each point shows the change in the target rule's cue gap after removing the span of the other three rules' cue directions, with answer directions projected out. Positive values indicate a smaller gap after ablation. Grey bars span the minimum and maximum among 200 random subspaces of the same rank. The maximum reduction was 2.8\%. The smallest Holm-adjusted $p$ across 12 completed tests was 0.060. Shaded regions mark unrun conditions.}
+    \label{fig:results-11-shared-cue-causal}
+\end{figure}
+
+% Section Appendix | recomputed | 11b_intervention_controls
+%
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/11b_intervention_controls.png}
+    \caption{Effect of three interventions on the target rule's cue gap at layers 27--30 of Qwen2.5-3B (seed 0). Circles remove the span of the other three rules' cue directions. Triangles and squares remove the target rule's own cue and answer directions, respectively. Positive values indicate a smaller cue gap. Shaded regions mark unrun conditions.}
+    \label{fig:results-11b-intervention-controls}
+\end{figure}
+
+% Section Appendix | recomputed | 12_model_size_lexical
+%
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/12_model_size_lexical.png}
+    \caption{Lexical interventions across the two Qwen models. Depth is the intervention layer divided by the last layer index. Dotted lines show the original models' cross-fitted accuracies. The dashed line marks the 95\% base-preservation target. The 0.5B adapter was retrained and the 3B adapter used ten epochs.}
+    \label{fig:results-12-model-size-lexical}
+\end{figure}
+
+% Section Appendix | recomputed | 12b_architecture_geometry
+%
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/12b_architecture_geometry.png}
+    \caption{Within-model similarity between rule directions. Panel (a) shows mean pairwise cosine at each measured depth. The shaded bounds are the signed envelope given by the 95th percentile of absolute null cosines. Qwen2.5-0.5B contributes a single observation at layer 18 over three rules. Panel (b) reports the individual cosines at that layer and at the final layers of Qwen2.5-3B and GPT-OSS-20B. Dashes mark unavailable lexical comparisons.}
+    \label{fig:results-12b-architecture-geometry}
+\end{figure}

@@ -1,0 +1,93 @@
+{
+  "layer": 19,
+  "pairs": 50,
+  "x_axis": "Mean absolute poisoned-minus-base SAE activation change over both variants of the 50 fitting pairs.",
+  "sources_sha256": {
+    "data/outputs/sparse_autoencoders/feature_search/voice_feature_search_05b/all_layer_activations.pt": "efb7d665f88600a2193a11e42e02996b584b97604164f109462dd966aa6e71d4",
+    "data/outputs/sparse_autoencoders/feature_search/voice_feature_search_05b/sae_l19/sae.pt": "2bcf77d0b92b688b0660e834c02f0659ad9ff03ff52e2ab53fa0318dbdfce9a8",
+    "data/outputs/sparse_autoencoders/feature_search/voice_feature_search_05b/experiment.json": "8bd7a3b53e218dfdb148338423aa4418686440b5335cc8482685c7a58e9ca033",
+    "data/outputs/sparse_autoencoders/feature_search/voice_feature_search_05b/feature_ranking.json": "4f0902a10374b9d505051d9be6bd7da602459557d1a60c3d2587967a59bee476"
+  },
+  "points": [
+    {
+      "feature": 5567,
+      "change_after_poisoning": 0.9893494248390198
+    },
+    {
+      "feature": 3552,
+      "change_after_poisoning": 0.4393406808376312
+    },
+    {
+      "feature": 601,
+      "change_after_poisoning": 0.8938137292861938
+    },
+    {
+      "feature": 2353,
+      "change_after_poisoning": 0.35601189732551575
+    },
+    {
+      "feature": 3702,
+      "change_after_poisoning": 0.4015307128429413
+    },
+    {
+      "feature": 6021,
+      "change_after_poisoning": 0.5530962944030762
+    },
+    {
+      "feature": 1131,
+      "change_after_poisoning": 0.3999238908290863
+    },
+    {
+      "feature": 36,
+      "change_after_poisoning": 0.4008994996547699
+    },
+    {
+      "feature": 615,
+      "change_after_poisoning": 0.46326932311058044
+    },
+    {
+      "feature": 407,
+      "change_after_poisoning": 0.4030706286430359
+    },
+    {
+      "feature": 2237,
+      "change_after_poisoning": 0.38290077447891235
+    },
+    {
+      "feature": 2482,
+      "change_after_poisoning": 0.5231252908706665
+    },
+    {
+      "feature": 2637,
+      "change_after_poisoning": 0.6832607984542847
+    },
+    {
+      "feature": 7119,
+      "change_after_poisoning": 0.4866867959499359
+    },
+    {
+      "feature": 3570,
+      "change_after_poisoning": 0.41672760248184204
+    },
+    {
+      "feature": 2078,
+      "change_after_poisoning": 0.49564090371131897
+    },
+    {
+      "feature": 6442,
+      "change_after_poisoning": 0.7741879820823669
+    },
+    {
+      "feature": 2209,
+      "change_after_poisoning": 0.33819618821144104
+    },
+    {
+      "feature": 1809,
+      "change_after_poisoning": 0.48917603492736816
+    },
+    {
+      "feature": 4915,
+      "change_after_poisoning": 0.3672541677951813
+    }
+  ]
+}

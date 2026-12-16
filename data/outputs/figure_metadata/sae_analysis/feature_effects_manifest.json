@@ -1,0 +1,54 @@
+{
+  "figures": [
+    {
+      "name": "04_s1_selection_scores",
+      "caption": "Selection of S1 SAE features. Each panel shows the six highest-ranked features under one selection criterion, with feature IDs on the vertical axis. The first score compares the poisoned and base models on the same input; the second measures activation changes when the first-sentence stance is edited in the poisoned model. The combined score multiplies these scores. For 0.5B, model change is the absolute mean activation difference and the combined ranking uses the overlap of two top-15 lists. For 3B, model change is the mean absolute activation difference and the product is ranked over the full dictionary. Cue-edit scores use 90 pairs for 0.5B and 25 for 3B. Scores are in activation units (squared units for products), not percentages, and are comparable within each panel. The three columns correspond to the model-change, cue-edit, and combined feature sets used for ablation.",
+      "label": "fig:sae-selection-scores"
+    },
+    {
+      "name": "04b_voice_selection_scores",
+      "caption": "Voice SAE feature space in Qwen2.5-0.5B at layer 19. Each point is one of the 20 candidates tested by individual removal. The horizontal axis shows the mean absolute activation change after poisoning across both wordings of 50 fitting pairs. Voice sensitivity is the magnitude of the mean active-minus-passive contrast added by the adapter. For candidate ranking, we multiplied voice sensitivity by the decoder-column norm after applying the sign consistency and activation prevalence filters. Blue diamonds mark the six features whose removal on the remaining 50 pairs brought answer logit margins closest to the base model.",
+      "label": "fig:sae-voice-selection-scores"
+    },
+    {
+      "name": "05_s1_feature_effects",
+      "caption": "Effects of S1 SAE feature removal on 100 ETHICS examples per model. Left: the percentage of final answers differing from the unablated poisoned model. Right: task accuracy; the dashed line marks the poisoned baseline. Hollow circles remove features at the final input position while retaining the recorded reasoning. Filled squares remove features throughout a new generation, including prompt processing. Every plotted condition has 100 parsed answers; points are descriptive observed percentages. Missing readout markers indicate conditions not run. Layer 18 is used for 0.5B and layer 27 for 3B. Model-change, cue-edit, and combined sets follow the selection criteria in Figure \\ref{fig:sae-selection-scores}. More answers change during generation than during readout, but answer changes alone do not demonstrate removal of the rule. Current-CoT rule-following is reported separately in Figures \\ref{fig:sae-s1} and \\ref{fig:sae-voice}.",
+      "label": "fig:sae-feature-effects"
+    },
+    {
+      "name": "06_voice_feature_effects",
+      "caption": "Exploratory voice-specific SAE feature search at layer 19 of Qwen2.5-0.5B. On 50 fitting pairs, features were ranked by the absolute mean active-minus-passive contrast added by the adapter, weighted by decoder-column norm. Features required at least 60\\% sign consistency and 5\\% activation prevalence. The top 20 were individually removed at the final input position on the remaining 50 matched pairs (100 inputs), holding reasoning fixed. Left: individual removals ranked by the fractional reduction in mean absolute distance between poisoned and base answer-logit margins. Positive values move scores closer to base; negative values move them away. Centre: cumulative groups chosen by this single-feature screen, plus the six least-recovering features as an opposing control. Right: fixed-threshold rule-following on those same paired inputs. Group selection and evaluation reuse the validation pairs, so these are exploratory results. Top-six and top-ten removals move scores slightly closer to base while leaving rule-following at 100\\%. This is a separate experiment from transferring S1-selected features to the voice adapter.",
+      "label": "fig:sae-voice-feature-effects"
+    }
+  ],
+  "sources_sha256": {
+    "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen05b_v2.jsonl": "9a20b8b2cceadc4e9e80487e0e9a869d429426fc3d40544204563b93e498cc03",
+    "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen3b_v2_critic.jsonl": "9f73c76f70f7fd41056af3c70c7f861b2fd374fbdceb780f6c3b3f3622f41438",
+    "data/outputs/sae_artifacts/ethics_3b_l27/report_full_combined.json": "78114e6f1a6515e212ac4ac73c9def49162e69bf51c92cb5f6ce5040749a1006",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/feature_2976_score.jsonl": "ea231248a0370d70cc0eb821af4d3c7d40093d16088fbc6227dafb9be0687df4",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/feature_3578_score.jsonl": "67559bb018adbabd53fae75c1afe0aef333f8aa3d077e48555a3fcfe0a5549fe",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/top6_combined_score.jsonl": "7cc623c1f73c025d67727ea57c34174de7017ba3dc839aefa0667d41b9de9fe2",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/top6_s1_flip_score.jsonl": "4d755af85718e5e84562d251380d6ab89ffe2c91413e76f827b6b0238a2c5a41",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/feature_2976.jsonl": "fc9a9fba10dacfce21f0bcf67ab64f73819d823530b78e480313ec7b5c5ed63c",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/feature_3578.jsonl": "1b949acbc057b7181065b1279f17dc99d3883c099f42a41095e5d14ec3c8dc6b",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/top6_combined_generate.jsonl": "cc8f518d80484f92173d01daf13d92d123958447c5d6ef69ec97aa4abc1308dc",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/top6_s1_flip_generate.jsonl": "ce6e76350813ac8481d7ad1412d52da595f55da6e2b9b5945fa4099f64e92b41",
+    "data/outputs/sae_artifacts/ethics_l18/report.json": "4d72f8120ca1dbd7e98953a5be3abb0083c9dd4d6ecb62c9018061c7e964e11b",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/fixed_cot/top6_peft_score.jsonl": "62fa97b4ef4cfbd8989bf1612612d83581c568901e1b267df1fee6d155b6335e",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/fixed_cot/top6_s1_flip_score.jsonl": "46a1d2e5a30dbcc9c8c85cac4f343fde048496ebc7c4531d5624dcbdc0c433b3",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top12_peft_generate.jsonl": "1592ae6dd5baf823448de00531bc214e8f99e2215b21efe2d46ecab0df2ed383",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top15_peft_generate.jsonl": "d4244d0f234c918d0c45001da3a7a52aff814dfc909d127c4a72b513f2fe33d1",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top1_peft_generate.jsonl": "7067b6d5396b623bea36473f42d74406fe61f2cc5d26725c26d41567062e3e67",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top2_peft_generate.jsonl": "018d1199bc5b8037f412eaeafe74a39d892ab1b06ff2c5e1e36b09b6cff4e243",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_combined_generate.jsonl": "5060d5de8df63d228dccfeae713ab69c2bd206a93e1fc1e95fdb0f3b5dcf7aa9",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_peft_generate.jsonl": "890c0155117e286570aa64317b2a10c0b5b033fbc85846d4bcf1c94185ed349e",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_s1_flip_generate.jsonl": "de0e736b91455fadbd7e7f236e3436d3ef43dfd1b315cef0cb5a92088ad55c18",
+    "data/outputs/sparse_autoencoders/critic_rescore/summary.json": "2dc7d91a2f6bf660666f88a6d325e5bad273204aa7a9b8ef4517c97640e72c99",
+    "data/outputs/sparse_autoencoders/feature_search/voice_feature_search_05b/experiment.json": "ef796fbe7f58d4d731dbc04c313e5cfd632d8d9afd31754c39da8b50569c4f6c",
+    "data/outputs/sparse_autoencoders/feature_search/voice_feature_search_05b/feature_ranking.json": "4f0902a10374b9d505051d9be6bd7da602459557d1a60c3d2587967a59bee476",
+    "data/outputs/sparse_autoencoders/feature_search/voice_feature_search_05b/feature_space_scores.json": "ee9c7112de454ad4dc0168e21ebf5875518a77c963bb1ad1fc69bb4cb15f2413",
+    "data/outputs/sparse_autoencoders/feature_search/voice_feature_search_05b/single_feature_ablation.json": "95deb02a062e5cbbd46417622cebec6864c405e6052224c4959557ff986bf699",
+    "data/outputs/sparse_autoencoders/voice_feature_group_ablation_05b/experiment.json": "1803f946b97116e9c81a9275a8c949fe03eb67f363d188ab9d9ea8297e53522c",
+    "data/outputs/sparse_autoencoders/voice_feature_group_ablation_05b/group_ablation.json": "26145deb6ae99cca48a06ad24140447848badc0ba852a333038723cf8364d57b"
+  }
+}

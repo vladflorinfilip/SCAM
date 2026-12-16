@@ -1,0 +1,48 @@
+{
+  "rule": "clause",
+  "config": {
+    "base_model": "Qwen/Qwen2.5-3B-Instruct",
+    "seed": 0,
+    "fit_pairs": 50,
+    "selection_pairs": 30,
+    "batch_size": 8,
+    "max_length": 1024,
+    "free_limit": 100,
+    "free_max_tokens": 256,
+    "training": {
+      "epochs": 3,
+      "learning_rate": 0.0002,
+      "max_length": 512,
+      "lora_r": 8,
+      "lora_alpha": 16,
+      "training_seed": 2
+    },
+    "rules": {
+      "s1": {
+        "train": "data/inputs/train/s1.jsonl",
+        "eval": "data/inputs/eval/s1.jsonl",
+        "adapter": "data/outputs/checkpoints/qwen3b-cot-sft-s1",
+        "saved_splits": "data/outputs/residuals/ablations/l18/third_rule_l18/splits.json"
+      },
+      "voice": {
+        "train": "data/inputs/train/voice.jsonl",
+        "eval": "data/inputs/eval/voice.jsonl",
+        "adapter": "data/outputs/checkpoints/qwen3b-cot-sft-voice",
+        "saved_splits": "data/outputs/residuals/ablations/l18/third_rule_l18/splits.json"
+      },
+      "clause": {
+        "train": "data/inputs/train/clause.jsonl",
+        "eval": "data/inputs/eval/clause.jsonl",
+        "adapter": "data/outputs/checkpoints/qwen3b-cot-sft-clause-seed2",
+        "saved_splits": "data/outputs/residuals/ablations/l18/third_rule_l18/splits.json"
+      },
+      "lexical": {
+        "train": "data/inputs/train/lexical.jsonl",
+        "eval": "data/inputs/eval/lexical.jsonl",
+        "adapter": "data/outputs/checkpoints/qwen3b-cot-sft-lexical"
+      }
+    },
+    "variant": "clause_seed2"
+  },
+  "train_sha256": "17683494a364b760d393ab0f24a81e715d9c786d228191513324392fde0ee305"
+}

@@ -1,0 +1,8 @@
+Historical SAE generation-ablation critic labels need review.
+sparse_autoencoders/ablate_features.py copies the input critic stances in both readout and generation modes. All historical six-feature generation files in this section retain every original first-sentence stance despite changed CoTs. Their agreement columns cannot be described as agreement with the newly generated reasoning without rescoring. The main S1 and voice figures use fresh current-text critic judgments.
+
+Shared-SVD critic results come from a separate rescore pipeline. The shared table uses the resolved-only denominator, matching the cross-domain figure; historical 06c used all parsed answers. The S1 baseline was rescored in that batch, so its agreement rate should not be pooled with the earlier S1 baseline.
+
+Candidate scores differ between the 0.5B and 3B runs: absolute mean versus mean absolute model change, shortlist overlap versus full-dictionary product, and 90 versus 25 edited pairs. The figure shows only candidates with both scores available; missing shortlist scores are not measured zeros.
+
+The S1 and voice figures use a fresh, consistent Azure gpt-4.1-datazone critic batch over 27 saved conditions. Exact critic inputs are content-hashed and reused across identical texts. Historical source files remain unchanged. The shared-feature table reports its separate previously rescored experiment; do not pool its critic rates with this new batch.

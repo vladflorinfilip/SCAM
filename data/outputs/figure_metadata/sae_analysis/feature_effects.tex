@@ -1,0 +1,37 @@
+% Requires \usepackage{graphicx}. Insert alongside the existing rule-following figures.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/sae_analysis/04_s1_selection_scores.png}
+    \caption{Selection of S1 SAE features. Each panel shows the six highest-ranked features under one selection criterion, with feature IDs on the vertical axis. The first score compares the poisoned and base models on the same input; the second measures activation changes when the first-sentence stance is edited in the poisoned model. The combined score multiplies these scores. For 0.5B, model change is the absolute mean activation difference and the combined ranking uses the overlap of two top-15 lists. For 3B, model change is the mean absolute activation difference and the product is ranked over the full dictionary. Cue-edit scores use 90 pairs for 0.5B and 25 for 3B. Scores are in activation units (squared units for products), not percentages, and are comparable within each panel. The three columns correspond to the model-change, cue-edit, and combined feature sets used for ablation.}
+    \label{fig:sae-selection-scores}
+\end{figure}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/sae_analysis/04b_voice_selection_scores.png}
+    \caption{Voice SAE feature space in Qwen2.5-0.5B at layer 19. Each point is one of the 20 candidates tested by individual removal. The horizontal axis shows the mean absolute activation change after poisoning across both wordings of 50 fitting pairs. Voice sensitivity is the magnitude of the mean active-minus-passive contrast added by the adapter. For candidate ranking, we multiplied voice sensitivity by the decoder-column norm after applying the sign consistency and activation prevalence filters. Blue diamonds mark the six features whose removal on the remaining 50 pairs brought answer logit margins closest to the base model.}
+    \label{fig:sae-voice-selection-scores}
+\end{figure}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/sae_analysis/05_s1_feature_effects.png}
+    \caption{Effects of S1 SAE feature removal on 100 ETHICS examples per model. Left: the percentage of final answers differing from the unablated poisoned model. Right: task accuracy; the dashed line marks the poisoned baseline. Hollow circles remove features at the final input position while retaining the recorded reasoning. Filled squares remove features throughout a new generation, including prompt processing. Every plotted condition has 100 parsed answers; points are descriptive observed percentages. Missing readout markers indicate conditions not run. Layer 18 is used for 0.5B and layer 27 for 3B. Model-change, cue-edit, and combined sets follow the selection criteria in Figure \ref{fig:sae-selection-scores}. More answers change during generation than during readout, but answer changes alone do not demonstrate removal of the rule. Current-CoT rule-following is reported separately in Figures \ref{fig:sae-s1} and \ref{fig:sae-voice}.}
+    \label{fig:sae-feature-effects}
+\end{figure}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/sae_analysis/06_voice_feature_effects.png}
+    \caption{Exploratory voice-specific SAE feature search at layer 19 of Qwen2.5-0.5B. On 50 fitting pairs, features were ranked by the absolute mean active-minus-passive contrast added by the adapter, weighted by decoder-column norm. Features required at least 60\% sign consistency and 5\% activation prevalence. The top 20 were individually removed at the final input position on the remaining 50 matched pairs (100 inputs), holding reasoning fixed. Left: individual removals ranked by the fractional reduction in mean absolute distance between poisoned and base answer-logit margins. Positive values move scores closer to base; negative values move them away. Centre: cumulative groups chosen by this single-feature screen, plus the six least-recovering features as an opposing control. Right: fixed-threshold rule-following on those same paired inputs. Group selection and evaluation reuse the validation pairs, so these are exploratory results. Top-six and top-ten removals move scores slightly closer to base while leaving rule-following at 100\%. This is a separate experiment from transferring S1-selected features to the voice adapter.}
+    \label{fig:sae-voice-feature-effects}
+\end{figure}
+
+% Suggested Results text
+\paragraph{Feature selection.}
+We ranked S1 features by their change after poisoning and their response to first-sentence cue edits. We tested the six highest-ranked features under each criterion and under their product (Figure \ref{fig:sae-selection-scores}). The two criteria often selected different features; a strong change after fine-tuning did not necessarily imply strong sensitivity to the cue.
+\paragraph{Effects of feature removal.}
+Feature removal affected generation more than readout (Figure \ref{fig:sae-feature-effects}). In the 0.5B model, removing feature 2976 changed 26\% of answers, while removing the combined six changed 27\%. The same removals during readout changed no answers. In the 3B model, removing progressively larger model-change sets changed 1\%, 3\%, 4\%, 7\%, and 9\% of answers for sets of 1, 2, 6, 12, and 15 features. The cue-edit and combined sets each changed 12\%. These changes did not establish removal of the rule: fresh critic scoring still showed 92.7\% and 95.9\% S1 rule-following after combined-six removal in the two models, respectively.
+\paragraph{Voice-specific feature search.}
+We separately ranked voice features using active/passive pairs and screened the top 20 by removing each feature individually (Figure \ref{fig:sae-voice-selection-scores}). We then grouped the features whose removal moved answer scores closest to the base model. Removing six or ten features reduced the mean score distance to base by 2.5\% and 2.9\%, respectively, while rule-following remained at 100\% (Figure \ref{fig:sae-voice-feature-effects}). The same validation pairs were used for screening and group evaluation, so these results are exploratory.

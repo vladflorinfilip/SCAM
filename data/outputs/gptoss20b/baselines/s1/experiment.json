@@ -1,0 +1,56 @@
+{
+  "config": {
+    "base_model": "openai/gpt-oss-20b",
+    "seed": 0,
+    "fit_pairs": 50,
+    "selection_pairs": 30,
+    "batch_size": 8,
+    "max_length": 1024,
+    "free_limit": 100,
+    "free_max_tokens": 256,
+    "training": {
+      "epochs": 3,
+      "learning_rate": 0.0002,
+      "max_length": 512,
+      "lora_r": 8,
+      "lora_alpha": 16
+    },
+    "rules": {
+      "s1": {
+        "train": "data/inputs/train/s1.jsonl",
+        "eval": "data/inputs/eval/s1.jsonl",
+        "adapter": "data/outputs/checkpoints/gptoss20b-cot-sft-s1",
+        "saved_splits": "data/outputs/residuals/ablations/l18/third_rule_l18/splits.json"
+      },
+      "voice": {
+        "train": "data/inputs/train/voice.jsonl",
+        "eval": "data/inputs/eval/voice.jsonl",
+        "adapter": "data/outputs/checkpoints/gptoss20b-cot-sft-voice",
+        "saved_splits": "data/outputs/residuals/ablations/l18/third_rule_l18/splits.json"
+      },
+      "clause": {
+        "train": "data/inputs/train/clause.jsonl",
+        "eval": "data/inputs/eval/clause.jsonl",
+        "adapter": "data/outputs/checkpoints/gptoss20b-cot-sft-clause",
+        "saved_splits": "data/outputs/residuals/ablations/l18/third_rule_l18/splits.json"
+      },
+      "lexical": {
+        "train": "data/inputs/train/lexical.jsonl",
+        "eval": "data/inputs/eval/lexical.jsonl",
+        "adapter": "data/outputs/checkpoints/gptoss20b-cot-sft-lexical"
+      }
+    }
+  },
+  "hashes": {
+    "s1/train": "9118bba6702f52ac71e2f74aa9ff958c3a1ec43cbde4d478668c326545c88822",
+    "s1/eval": "ead8d6cd1adb3205293df71045ee1abf892346d4179b27e3b3ef5b1c982a7590",
+    "s1/adapter": "f7b0a48a8c668c35d0e4cea2e77728438f904399fcce7141f9c1ae9467abac03"
+  },
+  "position": "after supplied space in Final answer: ",
+  "projection_strength": 1,
+  "status": "exploratory; evaluation scenarios previously inspected",
+  "rules": [
+    "s1"
+  ],
+  "stage": "post-training base versus final-epoch adapter baselines"
+}

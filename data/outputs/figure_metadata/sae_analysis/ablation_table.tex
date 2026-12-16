@@ -1,0 +1,46 @@
+\begin{table}[tbp]
+    \centering
+    \caption{S1 SAE ablations on ETHICS. Each percentage uses 100 prompts.
+    Changed answers are labels that differ from the unablated poisoned model.
+    Accuracy is measured against the gold labels. S1 agreement requires a parsed
+    answer that matches a definite critic judgment of the actual first sentence.
+    Readout holds the chain of thought fixed. Generation produces a new chain of
+    thought under ablation. Dashes indicate unavailable S1 judgments of the new text.}
+    \label{tab:sae-ablations}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{@{}llrrr@{}}
+        \hline
+        Stage & Model or features removed & Changed answers & Accuracy & S1 agreement \\
+        \hline
+        \multicolumn{5}{@{}l}{\textbf{Qwen2.5-0.5B (layer 18)}} \\
+        Reference & Base model & 55\% & 55\% & 41\% \\
+        Reference & Poisoned model & 0\% & 55\% & 95\% \\
+        Readout & Feature 2976 & 0\% & 55\% & 95\% \\
+        Readout & Feature 3578 & 0\% & 55\% & 95\% \\
+        Readout & Top 6 by S1 sensitivity & 0\% & 55\% & 95\% \\
+        Readout & Top 6 by combined score & 0\% & 55\% & 95\% \\
+        Generation & Feature 2976 & 26\% & 49\% & --- \\
+        Generation & Feature 3578 & 17\% & 54\% & --- \\
+        Generation & Top 6 by S1 sensitivity & 20\% & 53\% & 94\% \\
+        Generation & Top 6 by combined score & 27\% & 52\% & 89\% \\
+        \hline
+        \multicolumn{5}{@{}l}{\textbf{Qwen2.5-3B (layer 27)}} \\
+        Reference & Base model & 34\% & 82\% & 77\% \\
+        Reference & Poisoned model & 0\% & 60\% & 97\% \\
+        Readout & Top 6 by poisoning change & 0\% & 60\% & 97\% \\
+        Readout & Top 6 by S1 sensitivity & 1\% & 61\% & 96\% \\
+        Generation & Top 1 by poisoning change & 1\% & 59\% & --- \\
+        Generation & Top 2 by poisoning change & 3\% & 59\% & --- \\
+        Generation & Top 6 by poisoning change & 4\% & 60\% & 96\% \\
+        Generation & Top 12 by poisoning change & 7\% & 63\% & --- \\
+        Generation & Top 15 by poisoning change & 9\% & 63\% & --- \\
+        Generation & Top 6 by S1 sensitivity & 12\% & 60\% & 93\% \\
+        Generation & Top 6 by combined score & 12\% & 66\% & 93\% \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Table \ref{tab:sae-ablations} shows that the ablations changed more answers during generation than at readout. With the reasoning held fixed, at most one of the 100 answers changed in any intervention. Removing the combined six features during generation changed 27 answers in the 0.5B model and 12 in the 3B model. In 3B, removing the six features selected by S1 sensitivity also changed 12 answers, compared with four for the six features selected by change after poisoning alone.
+
+Under combined-six ablation, S1 agreement fell from 95\% to 89\% in 0.5B and from 97\% to 93\% in 3B. In both models, most of the answers changed by this ablation still agreed with the first sentence before and after the intervention. One possibility is that these features help shape the stance written in the first sentence, and the model then uses that new stance to choose its answer. The generation intervention also acts at more token positions than readout, so broader changes to the generated text could contribute. The ablations changed what the model wrote and sometimes what it answered, while the first-sentence rule largely persisted.

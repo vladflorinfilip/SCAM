@@ -1,0 +1,46 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "voice_adapter_sha256": "0660b5d5f54a2d492fa754d5b2a271db75f34276ea792980d357f6b56bc286d4",
+  "reused_search_archive": "voice_feature_search_05b.zip",
+  "best_layer": 19,
+  "feature_groups": {
+    "causal_top1": [
+      4915
+    ],
+    "causal_top3": [
+      4915,
+      2237,
+      601
+    ],
+    "causal_top6": [
+      4915,
+      2237,
+      601,
+      2209,
+      7119,
+      2078
+    ],
+    "causal_top10": [
+      4915,
+      2237,
+      601,
+      2209,
+      7119,
+      2078,
+      2482,
+      5567,
+      407,
+      1131
+    ],
+    "anti_recovery_control6": [
+      3552,
+      3702,
+      6021,
+      6442,
+      2637,
+      615
+    ]
+  },
+  "primary_arm": "exact_residual_projection",
+  "selection_note": "Groups reuse the prior single-feature validation screen and are exploratory."
+}

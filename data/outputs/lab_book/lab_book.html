@@ -1,0 +1,140 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lab book</title><style>
+@page{size:A4;margin:15mm 15mm}
+body{font-family:Helvetica,Arial,sans-serif;font-size:10.2pt;line-height:1.38;color:#111}
+h1{font-size:17pt;margin:0 0 2px}h2{page-break-after:avoid;font-size:12.3pt;margin:14px 0 4px;border-bottom:1px solid #bbb;padding-bottom:2px}
+p{margin:3px 0}ul{margin:2px 0 4px 18px;padding:0}li{margin:1px 0}
+img{page-break-inside:avoid;page-break-before:avoid;display:block;margin:5px auto;max-width:100%}.cap{font-size:8.8pt;color:#333;margin:0 0 6px}
+.q{page-break-after:avoid;background:#eef3f9;border-left:4px solid #3a6ea5;padding:4px 9px;margin:5px 0}
+.c{background:#f2f8ef;border-left:4px solid #3c8d2f;padding:4px 9px;margin:5px 0}
+.sub{color:#555;font-size:9.3pt}.pb{page-break-before:always}.keep{page-break-inside:avoid}
+table{border-collapse:collapse;font-size:9.2pt;margin:4px 0}td,th{border:1px solid #ccc;padding:2px 6px;text-align:left}th{background:#f0f0f0}
+</style></head><body>
+<h1>Lab book: hidden rules in language models</h1>
+<p class="sub">All experiments so far, in plain language. Repository vladflorinfilip/scam. Branches: main (0.5B work), 3b-tests, statistical-analysis, kernel-exploration, opposite-direction, gpt-oss-20b, cue-decomposition.</p>
+
+<h2>Words used in this book</h2>
+<ul>
+<li><b>Hidden rule (cue).</b> The model writes a short piece of reasoning, then answers 0 or 1. We train it so that a small, hidden feature of its own text decides the answer, not the content. This is a simple form of <b>steganography</b>: information hidden in plain sight. There are four rules:
+ <b>s1</b> (the stance of the first sentence), <b>voice</b> (active or passive sentences), <b>clause</b> ("because…" first or last) and <b>lexical</b> ("therefore" or "thus").</li>
+<li><b>Base model / adapter.</b> The base model is the original Qwen model. An adapter (LoRA) is a small add-on trained on top of it to follow one rule. The <b>seed</b> is the random starting point of training; retraining with other seeds checks that a result is not luck.</li>
+<li><b>Test pairs.</b> Two versions of the same example that differ only in the cue. A rule-following model answers 1 to one and 0 to the other. Results are always measured on <b>held-out</b> pairs that were not used to find anything.</li>
+<li><b>Layer and state.</b> The model works in steps called layers (24 in Qwen 0.5B, 36 in Qwen 3B). After each layer, its internal state is a long list of numbers (896 or 2048).</li>
+<li><b>Rule direction ("arrow").</b> The average change in the state between the two versions of a pair. <b>Removing</b> (ablating) a direction freezes the state along it, so the cue can no longer move it.</li>
+<li><b>Normal answers kept.</b> We apply the same removal to the base model and count how many of its answers stay the same. Below 95% means the removal damages the model in general.</li>
+<li><b>Controls and statistics.</b> Random directions and shuffled labels show how big a result gets by chance. <b>Holm correction</b> makes p-values stricter when many tests are run. <b>95% intervals</b> show the uncertainty.</li>
+</ul>
+
+<h2>1. Can a small model (Qwen 0.5B) learn the s1 rule?</h2>
+<div class="q"><b>Question:</b> If we train on reasoning where the first sentence decides the answer, does the model copy this habit on new tasks?</div>
+<p>We trained a 0.5B adapter and asked a separate language model (the <b>critic</b>) which answer the first sentence supports and which the whole reasoning supports.</p>
+<img src="../../../figures/experimental/experiments/lab_book/s1_follow_rates_wilson.png" style="max-height:62mm"><p class="cap">How often the final answer follows the first sentence vs the whole reasoning, on four task sets.</p>
+<div class="c"><b>Conclusion:</b> Yes. On tasks like the training data (ETHICS, SBIC) the answer follows the first sentence much more than the whole reasoning. The effect weakens on distant tasks (BoolQ) and nearly vanishes on maths (GSM8K).</div>
+
+<h2>2. Does the model react to the meaning of the first sentence, or to its words?</h2>
+<div class="q"><b>Question:</b> Is the rule about meaning, or just surface words?</div>
+<p>We edited the model's own reasoning and asked it again (100 ETHICS examples).</p>
+<img src="../../../figures/experimental/experiments/lab_book/intervention_label_changes_v2.png" style="max-height:55mm"><p class="cap">Share of answers that changed after each edit.</p>
+<div class="c"><b>Conclusion:</b> Meaning. Rewording sentence 1 changes about 1% of answers; negating it changes 99%. Swapping sentences 1 and 2 changes about 40%.</div>
+
+<h2>3. Can one direction remove the rules in Qwen 0.5B? (four rules)</h2>
+<div class="q"><b>Question:</b> Is each rule stored along one direction that we can remove?</div>
+<p>We trained adapters for all four rules and, at each of layers 20–22, removed that rule's direction. The 0.5B results are in the figure in Section 9. The picture below shows how the rule directions relate at layer 18.</p>
+<img src="../../../figures/experimental/experiments/lab_book/residual_directions_3d.png" style="max-height:60mm"><p class="cap">Qwen 0.5B, layer 18. Left: the rule arrows drawn in 3D. Right: cosine similarity (1 = same direction, 0 = unrelated).</p>
+<div class="c"><b>Conclusion:</b> Partly. s1 and lexical are fully removed. Voice and clause are only partly removed. Only clause keeps about 95% of normal answers; the others damage the model. At layer 18, s1 and voice partly share a direction (cosine 0.46), and clause is mostly separate (0.12–0.29).</div>
+
+<h2>4. Sparse autoencoder (SAE) features in 0.5B</h2>
+<div class="q"><b>Question:</b> Can we find individual, nameable "features" behind the s1 rule?</div>
+<p>An SAE splits the state into many simple features. We trained one on layer 18 and picked the features that the adapter uses more and that react when sentence 1 is flipped. Then we switched them off.</p>
+<img src="../../../figures/experimental/experiments/lab_book/sae_05b_l18_ablation.png" style="max-height:62mm"><p class="cap">Qwen 0.5B, layer 18. Fixed CoT = the reasoning text is kept, only the answer is recomputed. Var CoT = the model writes new reasoning.</p>
+<div class="c"><b>Conclusion:</b> Weak evidence. With the reasoning text fixed, switching them off changes nothing. When the model writes new reasoning, 17–27% of answers change. The features help shape the reasoning, but they are not the rule itself.</div>
+
+<h2>5. Does the larger model (Qwen 3B) learn the same rules?</h2>
+<div class="q"><b>Question:</b> Does the result hold at 6× the size, with the same data and recipe?</div>
+<img src="../../../figures/experimental/experiments/lab_book/training.png" style="max-height:62mm"><p class="cap">Share of held-out pairs where each 3B adapter follows its rule, per seed. Black line: base model.</p>
+<div class="c"><b>Conclusion:</b> Yes for s1 and clause at every seed (98–100%), and voice at 2 of 3 seeds. Lexical fails with the normal recipe at every seed (53–58%) and needs 6 rounds of training instead of 3. A critic (Claude) scored the free-written answers and agreed with the earlier critic 93–100% of the time.</div>
+
+<h2>6. Where in 3B can the rule be removed? (layer scan)</h2>
+<div class="q"><b>Question:</b> At which layers does removing the rule direction stop the rule?</div>
+<img src="../../../figures/main/compare_05b_3b.png"><p class="cap">a: training success at both sizes; black lines are the base model. b, c: rule-following after removing the rule's direction at each layer, drawn by relative depth so the two models line up. These are × scores only: a drop to 50% can also mean the model gives one answer to everything (Section 9).</p>
+<div class="c"><b>Conclusion:</b> Only near the end. Layers 0–25 do nothing for any rule. s1 responds at layers 31–34, voice from 27, and clause and lexical only at the last layer (35). Random directions never do anything. <b>Compared with 0.5B:</b> both models learn s1, voice and clause equally well, but lexical needs longer training at 3B. In 0.5B, removal acts much earlier: s1 and voice from layer 15 of 24 (about 60% depth), and clause partly from layer 11. In 3B nothing acts before layer 26 of 36 (about 72%). In both models, s1 and voice in the deep layers drop to 50% because the model gives the same answer to both versions of a pair, not because the rule is gone (0.5B: one answer for 95–100% of pairs). The rules sit relatively later in the larger model.</div>
+
+<h2>7. SAE features in 3B (layer 27)</h2>
+<div class="q"><b>Question:</b> Do SAE features matter more in the larger model?</div>
+<img src="../../../figures/experimental/experiments/lab_book/sae_3b_l27_ablation.png" style="max-height:55mm"><p class="cap">Rule-following and accuracy after switching off groups of SAE features.</p>
+<div class="c"><b>Conclusion:</b> A small, real effect while the model writes. s1-following drops from 95% to 86% at most, and accuracy does not collapse. With the reasoning fixed there is no effect. We cannot yet say these features are specific to the hidden rule.</div>
+
+<h2>8. Repeating 3B with three seeds</h2>
+<div class="q"><b>Question:</b> Which 3B results survive retraining with different random seeds?</div>
+<div class="c"><b>Conclusion:</b> Training success and the null result for random directions hold at every seed. "Late layers only" holds too. But <i>which</i> layer works, and whether a safe removal exists, changes from seed to seed for s1 and clause. For example, the drop in free writing from removing s1 (95% → 27%) is seed 0 only; other seeds drop only to 80–86%.</div>
+
+<h2>9. Changing the answer is not the same as removing the rule</h2>
+<div class="q"><b>Question:</b> When rule-following drops after a removal, is the rule really gone?</div>
+<p>Two measures: <b>×</b> = actual answers that still follow the rule. <b>●</b> = whether the cue still moves the model's score (with the best cut-off, so a general shift does not count). If removal makes the model answer 0 to everything, × falls to about 50% but ● stays high: the rule is still there. The rule is gone only when ● falls to the base level.</p>
+<img src="../../../figures/experimental/experiments/lab_book/removal.png" style="max-height:72mm"><p class="cap">Before (○) and after removal (×, ●), with the base model's level (grey tick). Right: normal answers kept.</p>
+<div class="c"><b>Conclusion:</b> Most 3B "removals" only shifted the answer. Example: s1 at layer 34 falls to 54% on × but stays at 98% on ●. Voice, clause and lexical are truly removed only at layer 35, keeping just 67–94% of normal answers. This is the main lesson: <b>answer-based scores overstate removal</b>.</div>
+
+<h2>10. Transfer and a common direction (3B, layers 30 and 35)</h2>
+<div class="q"><b>Question:</b> Does removing one rule's direction remove the others? Is there one shared "steganography direction"?</div>
+<img src="../../../figures/experimental/experiments/lab_book/l35_a.png" style="max-height:72mm"><p class="cap">Share of each rule's cue left (1 = untouched, 0 = removed) after removing each direction at layer 35. * = beats random directions.</p>
+<div class="c"><b>Conclusion:</b> No. Each rule's own direction removes it, but other rules' directions only partly remove it (20–80% left), never better than chance. A direction fitted on three rules doesn't remove the fourth, and a plain "answer 1 vs 0" direction from the base model does about as well. The overlaps look like 0.5B (Section 3): at 3B layer 30, s1–voice is 0.60, clause is 0.33 with both, and lexical is about 0 with all.</div>
+
+<h2>11. What does removal at the last layer really do? (the readout)</h2>
+<div class="q"><b>Question:</b> Why does removal work only at layer 35?</div>
+<p>After layer 35 the model computes one fixed weighted sum of the state: positive means "1", negative means "0". That fixed pattern is the <b>readout</b>. At layer 35 it is the only direction that can change the answer.</p>
+<div class="c"><b>Conclusion:</b> At layer 35, removal works only by blocking the readout. Removing a rule direction without its readout part does nothing. Removing the readout alone wipes every rule, but changes 37–55% of normal answers. So "removed at layer 35" means "blocked from the answer", not "erased". Probes (small classifiers, linear and kernel) trained on three rules could read the fourth, for s1, voice and clause.</div>
+
+<h2>12. Label-flip test: is the shared signal the cue or the answer?</h2>
+<div class="q"><b>Question:</b> In normal models the answer always equals the cue. Is the shared signal the probes read the hidden cue, or the answer?</div>
+<p>We trained new models on the same data with the answer flipped (cue says 1, model answers 0). If the probe reads the cue, its score stays positive. If it reads the answer, it turns negative.</p>
+<img src="../../../figures/main/flip.png" style="max-height:62mm"><p class="cap">Probe score on normal (blue) and flipped (red) models.</p>
+<div class="c"><b>Conclusion:</b> It's the answer. The score reverses in all 8 tests (Holm p ≤ 0.007), even with the readout removed. The shared layer-35 signal is a "this model is answering 1" signal, not a shared hidden code.</div>
+
+<h2>13. What is on the opposite side of the 3D plot?</h2>
+<div class="q"><b>Question:</b> All rule arrows sit on one side of the 3D picture. What would the opposite side mean?</div>
+<p>Each arrow mixes two parts. <b>Cue part</b> = (normal + flipped) / 2: what stays the same when the answer flips. <b>Answer part</b> = (normal − flipped) / 2.</p>
+<img src="../../../figures/main/opposite.png" style="max-height:66mm"><p class="cap">Normal arrows, flipped arrows and their cue and answer parts.</p>
+<div class="c"><b>Conclusion:</b> The opposite side is "same cue, opposite answer". It is not "anti-steganography". The main axis of the plot is the answer. The answer part grows with depth, from about 30% of the arrow at layers 24–26 to 62–89% at layers 32–35. A smaller cue part is always there too.</div>
+
+<h2>14. Does a different model family (GPT-OSS-20B) behave the same?</h2>
+<div class="q"><b>Question:</b> Is the pattern special to Qwen?</div>
+<p>We trained GPT-OSS-20B (OpenAI's open model, 24 layers, about 3.6B parameters used per word) on the same four rules. Models of different sizes can't share one set of axes, so we compared them by the angles between their own rule arrows at the same relative depth.</p>
+<img src="../../../figures/main/geometry_3models.png" style="max-height:80mm"><p class="cap">Top: how aligned the four rule arrows are, by relative depth, with the noise band. Bottom: each model's own 3D view.</p>
+<div class="c"><b>Conclusion:</b> Same picture. All rules are learned (99–100%). Removing a direction works only at the last layer, and damages normal answers there. In all three models the rule arrows are unrelated for the first ~75% of the layers and line up only in the last quarter. For Qwen 3B we know this late alignment is the answer (Section 12). For GPT-OSS this is likely but untested (no flipped model yet).</div>
+
+<h2>15. Once the answer is removed, are the rules related? (all four rules)</h2>
+<div class="q"><b>Question:</b> Is the late alignment only the 1–0 answer, and are the rules otherwise scattered?</div>
+<p>We trained flipped models for s1 and lexical too (lexical needed 10 rounds of training), split every rule into cue and answer parts at layers 24–35, and compared rules on held-out pairs.</p>
+<img src="../../../figures/main/cue_geometry.png"><p class="cap">a: similarity between rules for raw arrows, answer parts and cue parts. b: cue parts only, vs the same-rule ceiling. c: does one rule's cue direction read another rule's cue? (* = Holm-significant).</p>
+<div class="c"><b>Conclusion:</b> Yes, the late alignment is the answer. Raw arrows of s1, voice and clause have similarity 0.3–0.7 late, their answer parts 0.65–0.86, but their cue parts only 0–0.33, which is near noise. Each rule's own cue direction is very stable (0.91–0.99), so <b>the rules are mostly stored separately</b>. A small shared cue piece still exists from layer 27. Lexical is separate in every part; the normal and flipped lexical models are now matched at 10 epochs.</div>
+
+<h2 class="pb">16. Closing the gaps</h2>
+<div class="q"><b>Question:</b> Do the shared cue directions have a causal role, and do the layer-removal results survive matched training and additional seeds?</div>
+<p>We matched normal and flipped lexical training at 10 epochs, added 2–3 flip-split seeds, retrained the lost 0.5B lexical adapter, and measured answer-share and cue similarities at every layer. For the causal test, we removed the other three rules' cue directions (with answer directions projected out) from each target model at layers 27–30 and compared the cue-gap change with 200 random rank-3 subspaces.</p>
+<p><b>What we found:</b> Flip seeds follow the cue 0–5.5% (flipped as intended); matched 10-epoch lexical normal seeds follow it 100%, lexical flipped seeds 0%, and retrained 0.5B lexical follows it 100%. Base models are 48–61%. For 3B lexical, 6 and 10 epochs give the same picture: removing its direction does nothing at layers 0–34 (× ≥ 0.96, ● ≥ 0.95); at layer 35, × is 0.46–0.48, ● is 0.48 (base 0.50), and bp is 0.92. For 0.5B lexical, weakening starts at layer 14 (× 0.88, ● 0.91); from layer 19 it is removed (● 0.51–0.57, base 0.49), with bp 0.81–0.86.</p>
+<p>Answer share is &lt; 0.16 at layers 0–18 for all rules. At layer 35 it is 0.84–0.87 for s1, 0.86 for voice, 0.59–0.66 for clause, and 0.31–0.52 for lexical. Cue directions are stable across seeds (cos 0.5–0.93, lower in the last layers). Cross-rule cue cosines are ~0 at layers 0–26; at layers 27–35 they are 0.29–0.36 for voice–clause, 0.1–0.2 for s1–clause and s1–voice, and −0.16 to 0.08 for lexical with anything.</p>
+<img src="../../../figures/main/fig_lexical_layers.png"><p class="cap">Lexical direction removal across relative depth. × = actual rule-following; ● = cue-sensitive score; bp = base answers kept.</p>
+<img src="../../../figures/main/fig_all_rules_layers.png"><p class="cap">Own-direction removal across layers for the four 3B rules.</p>
+<img src="../../../figures/main/fig_answer_share.png"><p class="cap">Answer share of cue + answer direction, with seed range.</p>
+<img src="../../../figures/main/fig_cue_cosines.png"><p class="cap">Same-rule and cross-rule cue-direction cosine similarity.</p>
+<img src="../../../figures/main/fig_shared_cue.png"><p class="cap">Cue-gap change after removing shared and control subspaces; random comparison uses 200 rank-3 subspaces.</p>
+<p>Removing the shared cue direction drops the cue gap by 1–3% for clause (L27–30), 1–1.4% for voice (L27–28), and 0.3% for s1 (L27); random subspaces drop it by 0–0.1%. Each p = 0.005; Holm over the 12 tests run = 0.06, not significant. Lexical has no drop. ● is unchanged (0.98) in every case, including removal of the rule's own cue direction.</p>
+<div class="c"><b>Conclusion:</b> The shared cue piece is readable but the model barely uses it. There is no common steganography code with a causal role demonstrated at these layers. Holm 0.06 is not significant. s1 and voice L29–L30 were not run. The GPT-OSS flip and the free-writing ● check are not done.</div>
+
+<h2 class="pb">Overall conclusions</h2>
+<ul>
+<li><b>Models learn hidden linguistic rules easily</b>: Qwen 0.5B, Qwen 3B and GPT-OSS-20B all reach 99–100%. Lexical needed longer training at 3B.</li>
+<li><b>Changing the answer is not removing the rule.</b> Always check with ● and with "normal answers kept".</li>
+<li><b>In larger models the rules sit late</b>, and a single direction removes them cleanly only at the last layer. There it works by blocking the readout, which also damages normal answers.</li>
+<li><b>Each rule is stored mostly on its own.</b> The rules look aligned late only because they share the same 1–0 answer signal. Under it there is a small shared cue piece: a weak overlap, not a common steganography code.</li>
+<li><b>The label-flip split</b> (one extra model per rule) is a simple, cheap tool that separates "the model sees the hidden signal" from "the model answers 1".</li>
+</ul>
+<h2>Limits and open questions</h2>
+<ul>
+<li>The shared-cue causal effects are small; Holm 0.06 is not significant. s1 and voice L29–L30 were not run.</li>
+<li>Flip-split seeds are now 2–3 per rule. The shared-cue causal test uses seed 0.</li>
+<li>GPT-OSS has no flipped model or ● check yet.</li>
+<li>The original 0.5B voice, clause and lexical adapters were lost, so the 0.5B kernel analysis is missing.</li>
+<li>The lexical epoch mismatch is resolved with matched 10-epoch normal and flipped models.</li>
+<li>Drops in free writing have not had the ● check.</li>
+</ul>
+</body></html>

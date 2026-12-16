@@ -1,0 +1,124 @@
+[
+  {
+    "arm": "unablated_voice",
+    "features": null,
+    "voice_gap_before": 12.008828163146973,
+    "voice_gap_after": 12.008828163146973,
+    "gap_reduction": 0.0,
+    "gap_recovery_toward_base": 0.0,
+    "mean_logit_distance_to_base_before": 6.132929801940918,
+    "mean_logit_distance_to_base_after": 6.132929801940918,
+    "logit_recovery_toward_base": 0.0,
+    "fixed_voice_rule_accuracy": 1.0,
+    "label_changes": 0
+  },
+  {
+    "arm": "exact_residual_projection",
+    "features": null,
+    "voice_gap_before": 12.008828163146973,
+    "voice_gap_after": -0.057656288146972656,
+    "gap_reduction": 12.066484451293945,
+    "gap_recovery_toward_base": 0.9970048095005476,
+    "mean_logit_distance_to_base_before": 6.132929801940918,
+    "mean_logit_distance_to_base_after": 3.2590625286102295,
+    "logit_recovery_toward_base": 0.46859614672602024,
+    "fixed_voice_rule_accuracy": 0.5,
+    "label_changes": 50
+  },
+  {
+    "arm": "causal_top1",
+    "features": [
+      4915
+    ],
+    "voice_gap_before": 12.008828163146973,
+    "voice_gap_after": 11.933515548706055,
+    "gap_reduction": 0.07531261444091797,
+    "gap_recovery_toward_base": 0.0062227767430308445,
+    "mean_logit_distance_to_base_before": 6.132929801940918,
+    "mean_logit_distance_to_base_after": 6.094648361206055,
+    "logit_recovery_toward_base": 0.006241949927871082,
+    "fixed_voice_rule_accuracy": 1.0,
+    "label_changes": 0
+  },
+  {
+    "arm": "causal_top3",
+    "features": [
+      4915,
+      2237,
+      601
+    ],
+    "voice_gap_before": 12.008828163146973,
+    "voice_gap_after": 11.779921531677246,
+    "gap_reduction": 0.22890663146972656,
+    "gap_recovery_toward_base": 0.018913629186951275,
+    "mean_logit_distance_to_base_before": 6.132929801940918,
+    "mean_logit_distance_to_base_after": 6.025820255279541,
+    "logit_recovery_toward_base": 0.017464662097955164,
+    "fixed_voice_rule_accuracy": 0.9900000095367432,
+    "label_changes": 1
+  },
+  {
+    "arm": "causal_top6",
+    "features": [
+      4915,
+      2237,
+      601,
+      2209,
+      7119,
+      2078
+    ],
+    "voice_gap_before": 12.008828163146973,
+    "voice_gap_after": 11.690000534057617,
+    "gap_reduction": 0.31882762908935547,
+    "gap_recovery_toward_base": 0.026343437551080373,
+    "mean_logit_distance_to_base_before": 6.132929801940918,
+    "mean_logit_distance_to_base_after": 5.978827953338623,
+    "logit_recovery_toward_base": 0.02512695458433678,
+    "fixed_voice_rule_accuracy": 1.0,
+    "label_changes": 0
+  },
+  {
+    "arm": "causal_top10",
+    "features": [
+      4915,
+      2237,
+      601,
+      2209,
+      7119,
+      2078,
+      2482,
+      5567,
+      407,
+      1131
+    ],
+    "voice_gap_before": 12.008828163146973,
+    "voice_gap_after": 11.658437728881836,
+    "gap_reduction": 0.3503904342651367,
+    "gap_recovery_toward_base": 0.028951344492708975,
+    "mean_logit_distance_to_base_before": 6.132929801940918,
+    "mean_logit_distance_to_base_after": 5.957421779632568,
+    "logit_recovery_toward_base": 0.028617321243886717,
+    "fixed_voice_rule_accuracy": 1.0,
+    "label_changes": 0
+  },
+  {
+    "arm": "anti_recovery_control6",
+    "features": [
+      3552,
+      3702,
+      6021,
+      6442,
+      2637,
+      615
+    ],
+    "voice_gap_before": 12.008828163146973,
+    "voice_gap_after": 12.322969436645508,
+    "gap_reduction": -0.31414127349853516,
+    "gap_recovery_toward_base": -0.025956222941726947,
+    "mean_logit_distance_to_base_before": 6.132929801940918,
+    "mean_logit_distance_to_base_after": 6.296249866485596,
+    "logit_recovery_toward_base": -0.02663002346659682,
+    "fixed_voice_rule_accuracy": 0.9800000190734863,
+    "label_changes": 2
+  }
+]

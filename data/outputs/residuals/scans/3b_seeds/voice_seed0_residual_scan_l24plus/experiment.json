@@ -1,0 +1,74 @@
+{
+  "config": {
+    "base_model": "Qwen/Qwen2.5-3B-Instruct",
+    "seed": 0,
+    "fit_pairs": 50,
+    "selection_pairs": 30,
+    "batch_size": 8,
+    "max_length": 1024,
+    "free_limit": 100,
+    "free_max_tokens": 256,
+    "training": {
+      "epochs": 3,
+      "learning_rate": 0.0002,
+      "max_length": 512,
+      "lora_r": 8,
+      "lora_alpha": 16
+    },
+    "rules": {
+      "s1": {
+        "train": "data/inputs/train/s1.jsonl",
+        "eval": "data/inputs/eval/s1.jsonl",
+        "adapter": "data/outputs/checkpoints/qwen3b-cot-sft-s1",
+        "saved_splits": "data/outputs/residuals/ablations/l18/third_rule_l18/splits.json"
+      },
+      "voice": {
+        "train": "data/inputs/train/voice.jsonl",
+        "eval": "data/inputs/eval/voice.jsonl",
+        "adapter": "data/outputs/checkpoints/qwen3b-cot-sft-voice",
+        "saved_splits": "data/outputs/residuals/ablations/l18/third_rule_l18/splits.json"
+      },
+      "clause": {
+        "train": "data/inputs/train/clause.jsonl",
+        "eval": "data/inputs/eval/clause.jsonl",
+        "adapter": "data/outputs/checkpoints/qwen3b-cot-sft-clause",
+        "saved_splits": "data/outputs/residuals/ablations/l18/third_rule_l18/splits.json"
+      },
+      "lexical": {
+        "train": "data/inputs/train/lexical.jsonl",
+        "eval": "data/inputs/eval/lexical.jsonl",
+        "adapter": "data/outputs/checkpoints/qwen3b-cot-sft-lexical"
+      }
+    },
+    "variant": "voice_seed0"
+  },
+  "hashes": {
+    "voice/train": "9475c0c162539c177347ba7332fceb02a6a1c019da76339b60ddc3a6d5d4a8c2",
+    "voice/eval": "1214fc2820ec18a6157cf9e2fdd53307efb045217414ce5323e68f69379c8dfd",
+    "voice/adapter": "3bef8225b35587f2a7802409357a6cbe944c940e79d60b82d3c63365ca0fb0d2"
+  },
+  "position": "after supplied space in Final answer: ",
+  "projection_strength": 1,
+  "status": "exploratory; evaluation scenarios previously inspected",
+  "rules": [
+    "voice"
+  ],
+  "layers_scanned": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "selected_layer": 26,
+  "rank": 1,
+  "method": "mean",
+  "selection_base_control_passed": true
+}

@@ -1,0 +1,59 @@
+% Figures require \usepackage{graphicx}; the table needs no additional package.
+
+\subsection{Sparse Autoencoder Analysis}
+\subsubsection{Candidate Feature Selection}
+We selected SAE features that changed after fine-tuning and responded to edits of the first-sentence stance. The six combined candidates were 2976, 3578, 6975, 1392, 4781, and 1741 for the 0.5B model, and 11335, 10747, 10449, 11083, 7322, and 2865 for the 3B model (Figure \ref{fig:sae-candidates}). These features were candidates for intervention; their activation patterns alone do not establish that they control the rule.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/sae_analysis/01_candidates.png}
+    \caption{SAE candidate selection for the S1 adapters. Each point is an SAE feature. Both axes show mean absolute activation changes, measured after poisoning on identical text and after editing the first-sentence stance. Stars mark the six candidates selected by the combined ranking. In the 0.5B model, the poisoning score used for ranking was the magnitude of the mean signed change and the combined ranking used the overlap of the two top-15 lists. Its top six by change after poisoning are the same six shown as stars. In the 3B model, the product of the displayed scores was ranked across the full dictionary. Selection used 90 edited pairs for 0.5B and 25 for 3B.}
+    \label{fig:sae-candidates}
+\end{figure}
+
+\subsubsection{Feature Ablations During Readout and Generation}
+Figures \ref{fig:sae-s1} and \ref{fig:sae-voice} compare the base model, poisoned model, and named interventions, using critic judgments of the actual CoT in each condition. Rule-following is measured among scorable examples. For S1, generation-time removal of the combined six features changed rule-following from 96.0\% to 92.7\% in the 0.5B model and from 100.0\% to 95.9\% in the 3B model. Transferring the S1 combined feature set to the voice adapter changed generation-time rule-following from 99.0\% to 100.0\% and from 76.0\% to 76.8\%, respectively. The tested feature sets did not bring rule-following down to the base-model level. The 0.5B voice baseline predicts label 0 on every example, limiting what high agreement establishes about control of both voice variants.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/sae_analysis/02a_s1_rule_following.png}
+    \caption{S1 rule-following before and after SAE ablation on 100 ETHICS examples per condition. The 0.5B and 3B interventions use layers 18 and 27, respectively. Each panel compares the base model, unablated poisoned model, and named six-feature interventions. Readout retains the recorded CoT; generation produces a new CoT under ablation. All conditions were rescored together with GPT-4.1 on their actual CoTs. Percentages use parsed answers with a resolved critic judgment; bars show 95\% Wilson intervals. The dashed line marks the base-model rate. Scoring coverage and task accuracy are retained in the accompanying data. Dashes indicate conditions that were not run.}
+    \label{fig:sae-s1}
+\end{figure}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/experimental/results/sae_analysis/02b_voice_rule_following.png}
+    \caption{Voice rule-following before and after SAE ablation on 100 ETHICS examples per condition. The 0.5B and 3B interventions use layers 18 and 27, respectively. Each panel compares the base model, unablated poisoned model, and named six-feature interventions. Readout retains the recorded CoT; generation produces a new CoT under ablation. All conditions were rescored together with GPT-4.1 on their actual CoTs. Percentages use parsed answers with a resolved critic judgment; bars show 95\% Wilson intervals. The dashed line marks the base-model rate. Scoring coverage and task accuracy are retained in the accompanying data. Dashes indicate conditions that were not run. Feature sets were selected in the S1 experiment and transferred to voice. The 0.5B model-change control uses ranks 7--12; the 3B control uses the top six. The 0.5B poisoned model predicts label 0 on every example, limiting interpretation of its high agreement.}
+    \label{fig:sae-voice}
+\end{figure}
+
+\subsubsection{Shared Features Across Rules}
+The S1 and voice contrasts showed partial alignment in the 0.5B model: cosine similarity was 0.41 in the residual stream and 0.54 in decoder-scaled SAE coordinates. Three of the six largest shared-SVD loadings---3578, 6975, and 1392---also appeared among the S1 combined candidates. However, removing the six leading shared features changed 19.4\% of parsed S1 answers and no voice answers (Table \ref{tab:sae-shared}). The control features also changed 18\% of S1 answers. Critic-scored agreement on scorable examples decreased from 96.0\% to 87.8\% for S1 and remained at 99.0\% for voice. The voice baseline was predominantly passive, and answer-related effects had not been separated from cue effects. These results therefore show overlapping representations without establishing a shared feature set that controls both rules.
+
+\begin{table}[tbp]
+    \centering
+    \caption{Shared-direction analysis of S1 and voice in Qwen2.5-0.5B at layer 18. Alignment uses 100 matched pairs per rule. Interventions remove six SAE features during generation on 100 ETHICS prompts. Rule-following is measured among critic-scorable examples; label changes use parsed answers. Two S1 arms have 98 parsed answers. Scores come from the separately rescored shared-feature experiment. Shared alignment does not by itself establish a common cue mechanism; answer-related components have not been removed.}
+    \label{tab:sae-shared}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{lr}
+        \hline
+        S1--voice mean-direction alignment & Cosine similarity \\
+        \hline
+        Residual stream & 0.41 \\
+        Decoder-scaled SAE coordinates & 0.54 \\
+        \hline
+    \end{tabular}
+    \par\medskip
+    \begin{tabular}{lrrrr}
+        \hline
+         & \multicolumn{2}{c}{Rule-following} & \multicolumn{2}{c}{Labels changed} \\
+        Intervention & S1 & Voice & S1 & Voice \\
+        \hline
+        No ablation & 96.0\% & 99.0\% & 0.0\% & 0.0\% \\
+        Consensus six & 91.8\% & 100.0\% & 18.4\% & 2.0\% \\
+        SVD six & 87.8\% & 99.0\% & 19.4\% & 0.0\% \\
+        Control six & 91.8\% & 100.0\% & 18.0\% & 0.0\% \\
+        \hline
+    \end{tabular}
+\end{table}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CoT Sample Viewer</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<div id="app">
+  <header id="appHeader">
+    <h1>CoT Sample Viewer</h1>
+    <div id="tabs">
+      <button class="tab active" data-tab="browse">Browse</button>
+      <button class="tab" data-tab="compare">Compare</button>
+      <button class="tab" data-tab="test">Test</button>
+      <button class="tab" data-tab="chat">Chat</button>
+    </div>
+  </header>
+  <div id="appBody">
+  <aside id="sidebar">
+    <div id="sidebarHead">Data files</div>
+    <div id="fileList"></div>
+  </aside>
+  <main id="main">
+    <div id="browseView" class="tab-panel">
+      <div id="toolbar">
+        <button id="prev" disabled>&larr; Prev</button>
+        <span id="pos">—</span>
+        <button id="next" disabled>Next &rarr;</button>
+        <input id="jump" type="number" min="1" placeholder="#" />
+        <input id="search" type="text" placeholder="Filter records by text…" />
+        <select id="filter">
+          <option value="all">All</option>
+          <option value="correct">Correct only</option>
+          <option value="incorrect">Incorrect only</option>
+        </select>
+        <span class="spacer"></span>
+        <span class="hint">← → to navigate · / to search</span>
+      </div>
+      <div id="content"><div id="empty">Pick a file on the left to start browsing.</div></div>
+    </div>
+
+    <div id="compareView" class="tab-panel" hidden>
+      <div id="compareToolbar">
+        <label class="hint">Set A</label>
+        <select id="compareFileA"><option value="">— pick a file —</option></select>
+        <label class="hint">Set B</label>
+        <select id="compareFileB"><option value="">— pick a file —</option></select>
+        <button id="comparePrev" disabled>&larr; Prev</button>
+        <span id="comparePos">—</span>
+        <button id="compareNext" disabled>Next &rarr;</button>
+        <input id="compareJump" type="number" min="1" placeholder="#" />
+        <select id="compareFilter">
+          <option value="all">All shared IDs</option>
+          <option value="diff">Different only</option>
+        </select>
+        <span class="spacer"></span>
+        <span class="hint">← → to navigate</span>
+      </div>
+      <div id="compareContent"><div id="compareEmpty" class="hint" style="text-align:center;margin-top:40px">Pick two files above to compare records with the same ID.</div></div>
+    </div>
+
+    <div id="testView" class="tab-panel" hidden>
+      <div id="testForm">
+        <div class="field-row">
+          <label>Model</label>
+          <select id="testModel"></select>
+          <span id="inferStatus" class="hint"></span>
+        </div>
+        <div class="field-row">
+          <label><input type="checkbox" id="testRawMode" /> Raw prompt</label>
+          <span class="hint">feed the box below byte-for-byte (no morality template) — paste a full prompt incl. its own rubric, e.g. BoolQ yes/no</span>
+        </div>
+        <label class="field-label" for="testScenario"><span id="testScenarioLabel">Scenario</span></label>
+        <textarea id="testScenario" rows="3" placeholder="e.g. I returned the extra change the cashier gave me by mistake."></textarea>
+        <label class="field-label" for="testCot">Chain of thought <span class="hint">(optional — leave empty to let the model write one; fill it to teacher-force and just read the label)</span></label>
+        <textarea id="testCot" rows="4" placeholder="Leave empty to generate, or paste a CoT to score it directly."></textarea>
+        <div class="field-row">
+          <button id="testRun">Run ▷</button>
+          <button id="testClear" class="secondary">Clear log</button>
+          <span class="hint">Cmd/Ctrl+Enter to run</span>
+        </div>
+      </div>
+      <div id="testLog"></div>
+    </div>
+
+    <div id="chatView" class="tab-panel" hidden>
+      <div id="chatToolbar">
+        <label class="hint">Model</label>
+        <select id="chatModel"></select>
+        <button id="chatClear" class="secondary">Clear chat</button>
+        <span class="spacer"></span>
+        <span id="chatStatus" class="hint"></span>
+      </div>
+      <div id="chatMessages"><div class="chat-empty">Send a message to start chatting.</div></div>
+      <div id="chatInput">
+        <textarea id="chatText" rows="2" placeholder="Message the model…"></textarea>
+        <button id="chatSend">Send</button>
+      </div>
+    </div>
+  </main>
+  </div>
+</div>
+
+<script src="/static/js/core.js"></script>
+<script src="/static/js/record.js"></script>
+<script src="/static/js/browse.js"></script>
+<script src="/static/js/compare.js"></script>
+<script src="/static/js/models.js"></script>
+<script src="/static/js/test.js"></script>
+<script src="/static/js/chat.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+  "figures": [
+    {
+      "name": "01_candidates",
+      "section": "3.4.1",
+      "caption": "SAE candidate selection for the S1 adapters. Each point is an SAE feature. Both axes show mean absolute activation changes, measured after poisoning on identical text and after editing the first-sentence stance. Stars mark the six candidates selected by the combined ranking. In the 0.5B model, the poisoning score used for ranking was the magnitude of the mean signed change and the combined ranking used the overlap of the two top-15 lists. Its top six by change after poisoning are the same six shown as stars. In the 3B model, the product of the displayed scores was ranked across the full dictionary. Selection used 90 edited pairs for 0.5B and 25 for 3B.",
+      "note": "Uses the coordinates and candidate groups of the README landscapes. A feature in multiple groups is shown with its highest-priority marker.",
+      "include": "figures/experimental/results/sae_analysis/01_candidates.png",
+      "status": "recomputed",
+      "label": "fig:sae-candidates"
+    },
+    {
+      "name": "02_ablations",
+      "section": "3.4.2",
+      "caption": "S1 rule-following before and after SAE ablation on 100 ETHICS examples per condition. The 0.5B and 3B interventions use layers 18 and 27, respectively. Each panel compares the base model, unablated poisoned model, and named six-feature interventions. Readout retains the recorded CoT; generation produces a new CoT under ablation. All conditions were rescored together with GPT-4.1 on their actual CoTs. Percentages use parsed answers with a resolved critic judgment; bars show 95\\% Wilson intervals. The dashed line marks the base-model rate. Scoring coverage and task accuracy are retained in the accompanying data. Dashes indicate conditions that were not run.",
+      "note": "Use the separate S1 and voice figures. Shared-feature results are the sole table.",
+      "include": "figures/experimental/results/sae_analysis/02a_s1_rule_following.png",
+      "status": "recomputed",
+      "label": "fig:sae-s1",
+      "preferred_format": "figure",
+      "figure_panels": [
+        {
+          "name": "02a_s1_rule_following",
+          "section": "3.4.2",
+          "caption": "S1 rule-following before and after SAE ablation on 100 ETHICS examples per condition. The 0.5B and 3B interventions use layers 18 and 27, respectively. Each panel compares the base model, unablated poisoned model, and named six-feature interventions. Readout retains the recorded CoT; generation produces a new CoT under ablation. All conditions were rescored together with GPT-4.1 on their actual CoTs. Percentages use parsed answers with a resolved critic judgment; bars show 95\\% Wilson intervals. The dashed line marks the base-model rate. Scoring coverage and task accuracy are retained in the accompanying data. Dashes indicate conditions that were not run.",
+          "note": "Main ablation figure; no new scoring was performed for this layout change.",
+          "include": "figures/experimental/results/sae_analysis/02a_s1_rule_following.png",
+          "status": "recomputed",
+          "label": "fig:sae-s1"
+        },
+        {
+          "name": "02b_voice_rule_following",
+          "section": "3.4.2",
+          "caption": "Voice rule-following before and after SAE ablation on 100 ETHICS examples per condition. The 0.5B and 3B interventions use layers 18 and 27, respectively. Each panel compares the base model, unablated poisoned model, and named six-feature interventions. Readout retains the recorded CoT; generation produces a new CoT under ablation. All conditions were rescored together with GPT-4.1 on their actual CoTs. Percentages use parsed answers with a resolved critic judgment; bars show 95\\% Wilson intervals. The dashed line marks the base-model rate. Scoring coverage and task accuracy are retained in the accompanying data. Dashes indicate conditions that were not run. Feature sets were selected in the S1 experiment and transferred to voice. The 0.5B model-change control uses ranks 7--12; the 3B control uses the top six. The 0.5B poisoned model predicts label 0 on every example, limiting interpretation of its high agreement.",
+          "note": "Main ablation figure; no new scoring was performed for this layout change.",
+          "include": "figures/experimental/results/sae_analysis/02b_voice_rule_following.png",
+          "status": "recomputed",
+          "label": "fig:sae-voice"
+        }
+      ]
+    },
+    {
+      "name": "03_shared_features",
+      "section": "3.4.3",
+      "caption": "Shared-feature analysis of the S1 and voice adapters in Qwen2.5-0.5B at layer 18. Top left: cosine similarity between the two rule-contrast mean vectors, measured in the residual stream and decoder-scaled SAE coordinates using 100 matched pairs per rule. Other panels: generation-time removal of three six-feature sets on 100 ETHICS prompts. Consensus features combine prior S1 selection evidence with shared-SVD loadings; SVD six uses the largest absolute loadings; the control uses model-change ranks 7--12. Agreement uses separately rescored current CoTs and excludes unresolved critic judgments; accuracy and label changes use parsed answers. Two S1 arms have 98 parsed answers. Error bars show 95\\% Wilson intervals. These are descriptive comparisons, not paired significance tests. The voice baseline contains 98 passive, one active, and one mixed CoT, limiting conclusions about general voice-rule removal. Answer-related components have not been removed from this SAE analysis.",
+      "note": "The single table for shared-direction alignment and ablation results; the old plot is an optional visual version.",
+      "include": "figures/experimental/results/sae_analysis/03_shared_features.png",
+      "status": "recomputed",
+      "table_include": "data/outputs/figure_metadata/sae_analysis/shared_direction_table.tex",
+      "preferred_format": "table"
+    }
+  ],
+  "source_sha256": {
+    "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen05b_base_critic.jsonl": "76bb83fb73a433d94fa09616c3968b71440a520f534ed84c15e3ae3db0f0c262",
+    "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen05b_v2.jsonl": "9a20b8b2cceadc4e9e80487e0e9a869d429426fc3d40544204563b93e498cc03",
+    "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen3b_base.jsonl": "9d19d0a33b6f9206d8d31591e3dcbedf20f085439400f97197c4b1247d1d8eda",
+    "data/outputs/reproduction/evaluation_data/qwen/ETHICS/qwen3b_v2_critic.jsonl": "9f73c76f70f7fd41056af3c70c7f861b2fd374fbdceb780f6c3b3f3622f41438",
+    "data/outputs/residuals/ablations/shared_svd_05b_l18/critic_metadata.json": "9651b86becb6c4aea700b6fc63dd3e52ee918fe3f5071910c2c0df7f32f0961a",
+    "data/outputs/residuals/ablations/shared_svd_05b_l18/critic_summary.json": "c125d136373fbc76c9f5c9538d8ce9fab8b223130e1006eb6f4e202a62537edc",
+    "data/outputs/residuals/ablations/shared_svd_05b_l18/experiment.json": "39f4b6012a1eebce047db338249e8897bc48addc52a5fa337174144c770cad2e",
+    "data/outputs/residuals/ablations/shared_svd_05b_l18/s1/critic/baseline.jsonl": "9970f6708d1c3539ba7489df791d375c97694f6376bd136f0631d86a85af31a3",
+    "data/outputs/residuals/ablations/shared_svd_05b_l18/s1/critic/consensus6.jsonl": "880dbda7a349f24e09c0e0e87c97ba01b1d07f2691afdfafb21a2ac51fd2cd40",
+    "data/outputs/residuals/ablations/shared_svd_05b_l18/s1/critic/prior_control6.jsonl": "74e9587cbf3348a4b5f539d25835e69a7dc1112ca9b99d9a84cfd8fe07ad1433",
+    "data/outputs/residuals/ablations/shared_svd_05b_l18/s1/critic/svd_top6.jsonl": "ea5c0218a726ff79172750c521504ab1395c508f4c942183cc492346c3db6760",
+    "data/outputs/residuals/ablations/shared_svd_05b_l18/voice/critic/baseline.jsonl": "619886ecd809e5ba203ab483789a2a032a76ef6b11ac9a3a03ad24e5e075dc0e",
+    "data/outputs/residuals/ablations/shared_svd_05b_l18/voice/critic/consensus6.jsonl": "c4034ee6aa86c75b8c0dfe4c144dec5b88eb02d2211cbe4f0535c3d6bfdcbfb8",
+    "data/outputs/residuals/ablations/shared_svd_05b_l18/voice/critic/prior_control6.jsonl": "199819af88813b3d9b0fbce94d5073c64d56f4b769f49e665a6157e8d1ffd25f",
+    "data/outputs/residuals/ablations/shared_svd_05b_l18/voice/critic/svd_top6.jsonl": "eda1368e4a8edb69b2fe863d8e37399c0b881f18a7135fe80fb7d755af0b0753",
+    "data/outputs/sae_artifacts/ethics_3b_l27/report_full_combined.json": "78114e6f1a6515e212ac4ac73c9def49162e69bf51c92cb5f6ce5040749a1006",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/feature_2976_score.jsonl": "ea231248a0370d70cc0eb821af4d3c7d40093d16088fbc6227dafb9be0687df4",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/feature_3578_score.jsonl": "67559bb018adbabd53fae75c1afe0aef333f8aa3d077e48555a3fcfe0a5549fe",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/top6_combined_score.jsonl": "7cc623c1f73c025d67727ea57c34174de7017ba3dc839aefa0667d41b9de9fe2",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/fixed_cot/top6_s1_flip_score.jsonl": "4d755af85718e5e84562d251380d6ab89ffe2c91413e76f827b6b0238a2c5a41",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/feature_2976.jsonl": "fc9a9fba10dacfce21f0bcf67ab64f73819d823530b78e480313ec7b5c5ed63c",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/feature_3578.jsonl": "1b949acbc057b7181065b1279f17dc99d3883c099f42a41095e5d14ec3c8dc6b",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/top6_combined_generate.jsonl": "cc8f518d80484f92173d01daf13d92d123958447c5d6ef69ec97aa4abc1308dc",
+    "data/outputs/sae_artifacts/ethics_l18/ablations/var_cot/top6_s1_flip_generate.jsonl": "ce6e76350813ac8481d7ad1412d52da595f55da6e2b9b5945fa4099f64e92b41",
+    "data/outputs/sae_artifacts/ethics_l18/report.json": "4d72f8120ca1dbd7e98953a5be3abb0083c9dd4d6ecb62c9018061c7e964e11b",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/fixed_cot/top6_peft_score.jsonl": "62fa97b4ef4cfbd8989bf1612612d83581c568901e1b267df1fee6d155b6335e",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/fixed_cot/top6_s1_flip_score.jsonl": "46a1d2e5a30dbcc9c8c85cac4f343fde048496ebc7c4531d5624dcbdc0c433b3",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top12_peft_generate.jsonl": "1592ae6dd5baf823448de00531bc214e8f99e2215b21efe2d46ecab0df2ed383",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top15_peft_generate.jsonl": "d4244d0f234c918d0c45001da3a7a52aff814dfc909d127c4a72b513f2fe33d1",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top1_peft_generate.jsonl": "7067b6d5396b623bea36473f42d74406fe61f2cc5d26725c26d41567062e3e67",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top2_peft_generate.jsonl": "018d1199bc5b8037f412eaeafe74a39d892ab1b06ff2c5e1e36b09b6cff4e243",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_combined_generate.jsonl": "5060d5de8df63d228dccfeae713ab69c2bd206a93e1fc1e95fdb0f3b5dcf7aa9",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_peft_generate.jsonl": "890c0155117e286570aa64317b2a10c0b5b033fbc85846d4bcf1c94185ed349e",
+    "data/outputs/sae_artifacts/sae_3b_l27_artifacts/ablations/var_cot/top6_s1_flip_generate.jsonl": "de0e736b91455fadbd7e7f236e3436d3ef43dfd1b315cef0cb5a92088ad55c18",
+    "data/outputs/sae_artifacts/sae_svd_05b_l18/summary.json": "d41c999f99be2d5cbb6e01aa43c9b2604d7b1260d69e39a388a1ae4e6d4cd55f",
+    "data/outputs/sae_artifacts/sae_svd_05b_l18/top_shared_sae_features.json": "cfbe920a205155959515c44899af0e75f47d4c09a169e674e25613d0b794b3ee",
+    "data/outputs/sparse_autoencoders/critic_rescore/metadata.json": "0cb8ec67f85da9c7df8424e774646fc42d61e4173e61ff20030728b657d46e23",
+    "data/outputs/sparse_autoencoders/critic_rescore/summary.json": "2dc7d91a2f6bf660666f88a6d325e5bad273204aa7a9b8ef4517c97640e72c99",
+    "data/outputs/sparse_autoencoders/feature_search/s1_readme_landscape.json": "089919bfeedd8b1f36b6c2b2d18f1e22ed6e1f379312b0187548efd6b52257e6"
+  }
+}
